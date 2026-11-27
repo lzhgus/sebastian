@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sebastian</title>
+    <link rel="stylesheet" href="./src/style.css" />
+  </head>
+  <body>
+    <nav id="sidebar" aria-label="Lists">
+      <div class="drag"></div>
+      <button id="open-palette" class="finder">
+        <span>Go to or ask…</span>
+        <kbd>⌘K</kbd>
+      </button>
+      <ul id="lists"></ul>
+      <ul id="projects"></ul>
+      <footer>
+        <p id="sync" role="status"></p>
+        <div class="row">
+          <button id="new-list" class="quiet">New List</button>
+          <button id="open-settings" class="icon quiet"></button>
+        </div>
+      </footer>
+    </nav>
+
+    <main>
+      <header class="drag">
+        <h1><span id="title-icon"></span><input id="title" aria-label="Name" autocomplete="off" spellcheck="false" readonly /></h1>
+        <div class="actions">
+          <button id="sort-inbox" class="primary" hidden>Sort out with Sebastian</button>
+          <button id="empty-trash" hidden>Empty Trash</button>
+          <button id="list-more" class="icon quiet" hidden></button>
+          <button id="toggle-chat" class="icon" aria-controls="chat" aria-expanded="false" aria-label="Sebastian" ></button>
+        </div>
+      </header>
+      <p id="error" role="alert" hidden></p>
+      <p id="problems" role="alert" hidden></p>
+      <div id="project-notes-view" class="md" hidden></div>
+      <textarea id="project-notes" rows="1" placeholder="Notes" aria-label="Notes" hidden></textarea>
+      <div id="filters" hidden></div>
+      <div id="items"></div>
+      <p id="empty" hidden></p>
+      <footer id="bar">
+        <button id="bar-new" class="icon quiet"></button>
+        <button id="bar-when" class="icon quiet"></button>
+        <button id="bar-move" class="icon quiet"></button>
+        <button id="bar-find" class="icon quiet"></button>
+        <button id="bar-trash" class="icon quiet"></button>
+        <button id="bar-more" class="icon quiet"></button>
+      </footer>
+    </main>
+
+    <aside id="chat" aria-label="Sebastian" hidden>
+      <header class="drag">
+        <h2>Sebastian</h2>
+        <button id="close-chat" class="icon quiet" aria-label="Close Sebastian" title="Close (⌘J)"></button>
+      </header>
+      <ol id="log" aria-live="polite"></ol>
+      <div id="greeting">
+        <p>At your service. Tell me what needs doing, or try one of these.</p>
+        <button data-ask="What is on today?">What is on today?</button>
+        <button data-ask="Sort my inbox out.">Sort my inbox out</button>
+        <button data-ask="What is due this week?">What is due this week?</button>
+      </div>
+      <form id="ask">
+        <textarea id="request" rows="1" aria-label="Message to Sebastian" placeholder="Remind me to book the ferry on Friday"></textarea>
+        <button class="icon primary" aria-label="Send"></button>
+      </form>
+    </aside>
+
+    <dialog id="palette" aria-label="Go to or ask">
+      <input id="palette-query" placeholder="Go to a list or a to-do, or ask Sebastian" aria-label="Go to or ask" autocomplete="off" spellcheck="false" />
+      <ul id="palette-results" role="listbox"></ul>
+    </dialog>
+
+    <dialog id="settings" aria-labelledby="settings-title">
+      <form method="dialog">
+        <h2 id="settings-title">Settings</h2>
+        <div class="tabs" role="tablist">
+          <button type="button" role="tab" data-tab="appearance">Appearance</button>
+          <button type="button" role="tab" data-tab="folder">To-dos</button>
+          <button type="button" role="tab" data-tab="model">Sebastian</button>
+          <button type="button" role="tab" data-tab="agents">Other agents</button>
+        </div>
+
+        <fieldset data-tab="appearance">
+          <label for="appearance">Appearance</label>
+          <div id="appearance" class="segments">
+            <button type="button" data-appearance="system">System</button>
+            <button type="button" data-appearance="light">Light</button>
+            <button type="button" data-appearance="dark">Dark</button>
+          </div>
+          <label>Theme</label>
+          <div id="themes"></div>
+        </fieldset>
+
+        <fieldset data-tab="folder">
+          <label>Keep them</label>
+          <div id="settings-places" class="places"></div>
+          <label for="dir">Folder</label>
+          <div class="pair">
+            <input id="dir" required />
+            <button type="button" id="choose-dir">Choose…</button>
+          </div>
+          <p class="hint">Or any folder: one Markdown file a to-do. The to-dos are copied into a folder that has none yet, and left where they were.</p>
+          <label>GitHub</label>
+          <p id="github-status" class="hint"></p>
+          <div id="github-connect">
+            <div class="pair">
+              <input id="github-name" value="sebastian-todos" aria-label="Name of the new repository" autocomplete="off" spellcheck="false" />
+              <button type="button" id="github-create">Create a private repository</button>
+            </div>
+            <div class="pair">
+              <input id="github-url" placeholder="Or the address of one you made: git@github.com:you/todos.git" aria-label="Address of a repository" autocomplete="off" spellcheck="false" />
+              <button type="button" id="github-use">Connect</button>
+            </div>
+          </div>
+          <label class="check-line"><input type="checkbox" id="auto-sync" /> Commit and sync with git as things change</label>
+          <label class="check-line"><input type="checkbox" id="show-calendar" /> Show the calendar's events in Today and Upcoming</label>
+          <div class="pair start">
+            <button type="button" id="sync-now">Sync now</button>
+            <p id="sync-result" role="status"></p>
+          </div>
+        </fieldset>
+
+        <fieldset data-tab="model">
+          <label for="provider">Provider</label>
+          <select id="provider">
+            <option value="anthropic">Anthropic</option>
+            <option value="openai">OpenAI</option>
+            <option value="google">Google</option>
+            <option value="openrouter">OpenRouter</option>
+            <option value="custom">Another, with OpenAI's API</option>
+          </select>
+          <div id="base-url-field">
+            <label for="base-url">Base URL</label>
+            <input id="base-url" placeholder="http://localhost:11434/v1" autocomplete="off" spellcheck="false" />
+          </div>
+          <label for="api-key">API key</label>
+          <input id="api-key" type="password" autocomplete="off" />
+          <p class="hint">Kept in this computer's keychain, and sent only to the provider.</p>
+          <label for="model">Model</label>
+          <select id="model"></select>
+          <input id="model-name" aria-label="Model name" placeholder="The model's name, as the provider writes it" autocomplete="off" spellcheck="false" hidden />
+          <p id="model-status" class="hint" role="status"></p>
+        </fieldset>
+
+        <fieldset data-tab="agents">
+          <p class="hint">Claude Code and others can work on the same to-dos through the MCP server. Install <code>sebastian-mcp</code>, then run:</p>
+          <div class="pair">
+            <code id="mcp"></code>
+            <button type="button" id="copy-mcp">Copy</button>
+          </div>
+        </fieldset>
+
+        <p id="settings-error" role="alert"></p>
+        <div class="buttons">
+          <button type="button" id="cancel-settings" class="quiet">Cancel</button>
+          <button id="save-settings" class="primary" value="save">Save</button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog id="welcome" aria-labelledby="welcome-title">
+      <h2 id="welcome-title">Where should your to-dos live?</h2>
+      <p class="hint">They are Markdown files in a folder of yours. Put the folder where your other devices can reach it, and they get the to-dos too. Settings can change this later.</p>
+      <div id="welcome-places" class="places"></div>
+      <div class="place github">
+        <b>A private GitHub repository</b>
+        <span class="hint">Kept on this Mac and synced with git, on every computer you sign in to GitHub on. Made with the GitHub CLI.</span>
+        <div class="pair">
+          <input id="welcome-github-name" value="sebastian-todos" aria-label="Name of the repository" autocomplete="off" spellcheck="false" />
+          <button type="button" id="welcome-github" class="primary">Create</button>
+        </div>
+      </div>
+      <p id="welcome-status" role="status"></p>
+    </dialog>
+
+    <script type="module" src="./src/main.ts"></script>
+  </body>
+</html>

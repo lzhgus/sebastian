@@ -1,0 +1,1793 @@
+/* The window is a wash of the theme's color, with the list on a card of
+   paper over it. themes.ts sets the wash and the hue; every color here comes
+   from that hue, light or dark as the appearance is. */
+:root {
+  color-scheme: light dark;
+  --hue: 140;
+  --tint: 1;
+  --on-accent: light-dark(white, oklch(0.2 0.03 var(--hue)));
+  --muted: color-mix(in oklab, var(--ink) 62%, var(--card));
+  --faint: color-mix(in oklab, var(--ink) 40%, var(--card));
+  --line: color-mix(in oklab, var(--ink) 11%, transparent);
+  --hover: color-mix(in oklab, var(--ink) 6%, transparent);
+  --chosen: light-dark(color-mix(in oklab, var(--card) 55%, white), color-mix(in oklab, var(--ink) 11%, transparent));
+  --control: light-dark(white, color-mix(in oklab, var(--ink) 10%, var(--card)));
+  --tinted: color-mix(in oklab, var(--accent) 14%, transparent);
+  --due: light-dark(oklch(0.5 0.12 65), oklch(0.82 0.12 80));
+  --alarm: light-dark(oklch(0.52 0.18 28), oklch(0.76 0.14 28));
+  --lift: 0 1px 2px light-dark(rgb(0 0 0 / 0.07), rgb(0 0 0 / 0.3)), 0 0 0 0.5px light-dark(rgb(0 0 0 / 0.06), rgb(255 255 255 / 0.09));
+  font: 14px/1.45 system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+  color: var(--ink);
+  accent-color: var(--accent);
+}
+
+/* The appearance chosen in Settings, over the system's. It is said here and
+   not in a style attribute, as the build's stand-in for light-dark() reads
+   it from the style sheet. */
+:root[data-scheme="light"] {
+  color-scheme: light;
+}
+
+:root[data-scheme="dark"] {
+  color-scheme: dark;
+}
+
+/* The hue's own colors: the page's, and each theme's on its swatch in Settings. */
+:root,
+.theme {
+  --card: light-dark(
+    oklch(calc(0.978 + 0.022 * max(0, 1 - var(--tint) / 0.5)) calc(0.012 * var(--tint)) var(--hue)),
+    oklch(0.255 calc(0.02 * var(--tint)) var(--hue))
+  );
+  --ink: light-dark(oklch(0.28 calc(0.03 * var(--tint)) var(--hue)), oklch(0.92 calc(0.015 * var(--tint)) var(--hue)));
+  --accent: light-dark(oklch(0.55 0.13 var(--hue)), oklch(0.74 0.13 var(--hue)));
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  height: 100vh;
+  display: grid;
+  grid-template-columns: 228px minmax(0, 1fr);
+  gap: 0 8px;
+  padding: 8px 8px 8px 0;
+  background: var(--wash);
+  overflow: hidden;
+}
+
+body.chatting {
+  grid-template-columns: 228px minmax(0, 1fr) 348px;
+}
+
+h1,
+h2,
+h3,
+p,
+ul,
+ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: inherit;
+}
+
+svg {
+  display: block;
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  --app-region: no-drag;
+  padding: 5px 11px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--control);
+  box-shadow: var(--lift);
+  cursor: pointer;
+}
+
+button:active {
+  filter: brightness(0.96);
+}
+
+button.quiet {
+  background: none;
+  box-shadow: none;
+  color: var(--muted);
+}
+
+button.quiet:hover {
+  background: var(--hover);
+  color: var(--ink);
+}
+
+button.primary {
+  background: var(--accent);
+  color: var(--on-accent);
+  font-weight: 500;
+}
+
+button.icon {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+}
+
+button.danger {
+  color: var(--alarm);
+}
+
+input:not([type="checkbox"]),
+select,
+textarea {
+  --app-region: no-drag;
+  width: 100%;
+  padding: 6px 10px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--control);
+  box-shadow: var(--lift);
+}
+
+::placeholder {
+  color: var(--faint);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+kbd {
+  font: inherit;
+  font-size: 12px;
+  color: var(--faint);
+}
+
+/* The title bar is hidden: these stand in for it as what the window is
+   dragged by. */
+.drag {
+  --app-region: drag;
+}
+
+/* The sidebar, on the wash itself */
+
+#sidebar {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  padding: 0 10px 2px 12px;
+  overflow-y: auto;
+}
+
+#sidebar .drag {
+  flex: none;
+  height: 46px; /* the window's buttons are over it */
+}
+
+.finder {
+  flex: none;
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 14px;
+  padding: 6px 10px;
+  color: var(--faint);
+  text-align: left;
+}
+
+#lists li:first-child,
+#lists li:nth-child(5) {
+  margin-bottom: 12px; /* the Inbox, what is planned, the Logbook: set apart */
+}
+
+#projects {
+  margin-top: 12px;
+}
+
+#sidebar li button {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: 100%;
+  padding: 5px 9px;
+  background: none;
+  box-shadow: none;
+  font-weight: 500;
+  text-align: left;
+}
+
+#sidebar li button:hover {
+  background: var(--hover);
+}
+
+#sidebar li button[aria-current="true"] {
+  background: var(--chosen);
+  box-shadow: var(--lift);
+}
+
+#sidebar li .label {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+#sidebar li .count {
+  color: var(--faint);
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+}
+
+/* The lists' own colors, whatever the theme: they are how a list is known. */
+.inbox svg {
+  color: light-dark(#1f9bea, #46b4f5);
+}
+
+.today svg {
+  color: light-dark(#eeb100, #ffcf2e);
+  fill: currentColor;
+}
+
+.upcoming svg {
+  color: light-dark(#e8365d, #ff5c7c);
+}
+
+.anytime svg {
+  color: light-dark(#18a394, #45c4b5);
+}
+
+.someday svg {
+  color: light-dark(#b39a48, #d2bd72);
+}
+
+.logbook svg {
+  color: light-dark(#3aa64b, #5cc76c);
+}
+
+.project svg {
+  color: var(--muted);
+}
+
+#sidebar footer .row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+#new-list {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 9px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+#new-list svg {
+  width: 15px;
+  height: 15px;
+}
+
+#open-settings svg {
+  width: 17px;
+  height: 17px;
+}
+
+.area svg {
+  color: light-dark(#2f7fcf, #6aaaf0);
+}
+
+#projects li.area {
+  margin-top: 10px;
+}
+
+#projects li.area .label {
+  font-weight: 600;
+}
+
+.trash svg {
+  color: var(--muted);
+}
+
+#lists li.trash {
+  margin-top: 10px;
+}
+
+#sidebar footer {
+  margin-top: auto;
+  padding-top: 16px;
+}
+
+#sync {
+  padding: 0 9px 4px;
+  font-size: 12px;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+
+/* The list, on its card */
+
+main,
+#chat {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  background: var(--card);
+  border-radius: 14px;
+  box-shadow: 0 0 0 0.5px var(--line), 0 1px 3px light-dark(rgb(0 0 0 / 0.06), rgb(0 0 0 / 0.35)), 0 8px 28px -12px light-dark(rgb(0 0 0 / 0.14), rgb(0 0 0 / 0.5));
+}
+
+main > header {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 30px 28px 16px 34px;
+}
+
+h1 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+}
+
+h1 svg {
+  width: 26px;
+  height: 26px;
+}
+
+#title {
+  min-width: 0;
+  width: 100%;
+  padding: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font: inherit;
+  letter-spacing: inherit;
+  color: inherit;
+  background: none;
+  box-shadow: none;
+  border-radius: 0;
+}
+
+#title:read-only {
+  pointer-events: none;
+}
+
+.actions {
+  flex: none;
+  display: flex;
+  gap: 8px;
+}
+
+#toggle-chat[aria-expanded="true"] {
+  background: var(--tinted);
+  color: var(--accent);
+  box-shadow: none;
+}
+
+#error,
+#problems {
+  margin: 0 28px 10px 34px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: color-mix(in oklab, var(--alarm) 11%, transparent);
+  color: var(--alarm);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+#items {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 0 20px 12px 24px;
+}
+
+#items:empty {
+  display: none;
+}
+
+#empty {
+  flex: 1;
+  padding: 0 34px;
+  color: var(--muted);
+}
+
+/* A project's notes, under its name */
+#project-notes {
+  flex: none;
+  width: auto;
+  margin: -8px 28px 10px 26px;
+  padding: 4px 8px;
+  background: none;
+  box-shadow: none;
+  color: var(--muted);
+  resize: none;
+}
+
+/* The tags of what is listed, to keep only one's to-dos */
+#filters {
+  flex: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 0 28px 12px 32px;
+}
+
+#filters button {
+  padding: 2px 11px;
+  border-radius: 99px;
+  background: none;
+  box-shadow: none;
+  color: var(--muted);
+  font-weight: 500;
+}
+
+#filters button[aria-pressed="true"] {
+  background: var(--muted);
+  color: var(--card);
+}
+
+/* What sets the to-dos of a list apart: a day, a project, a heading */
+.group {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin: 22px 10px 4px;
+  padding-bottom: 5px;
+  border-bottom: 1px solid var(--line);
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.group:first-child {
+  margin-top: 4px;
+}
+
+.group b {
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--ink);
+}
+
+.group.project,
+.group.evening {
+  align-items: center;
+  color: var(--ink);
+}
+
+.group.project button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: -3px -8px;
+  padding: 3px 8px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.group.evening svg {
+  color: light-dark(#5a6fd8, #93a3f5);
+}
+
+.group.heading {
+  color: var(--accent);
+}
+
+.more {
+  display: block;
+  margin: 2px 0 0 26px;
+  font-size: 13px;
+}
+
+.item {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: start;
+  gap: 0 10px;
+  padding: 0 10px;
+  border-radius: 8px;
+}
+
+.item.selected {
+  background: var(--tinted);
+}
+
+/* The box of a thing to do, which fills with the theme's color once done. */
+.item > input[type="checkbox"],
+.step input[type="checkbox"] {
+  appearance: none;
+  flex: none;
+  width: 17px;
+  height: 17px;
+  margin: 7px 0 0;
+  border: 1.5px solid var(--faint);
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.item > input[type="checkbox"]:checked,
+.step input[type="checkbox"]:checked {
+  border-color: var(--accent);
+  background: var(--accent)
+    url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 17 17"><path d="M4.5 8.9l2.600 2.500 5.400-5.600" fill="none" stroke="white" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>')
+    center / 100%;
+}
+
+.row {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  width: 100%;
+  padding: 5px 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  text-align: left;
+  cursor: default;
+}
+
+.row:active {
+  filter: none;
+}
+
+.words {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+}
+
+.first {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 7px;
+}
+
+.first svg {
+  width: 14px;
+  height: 14px;
+}
+
+.first .title {
+  overflow-wrap: anywhere;
+}
+
+.first .today svg {
+  width: 15px;
+  height: 15px;
+  color: light-dark(#eeb100, #ffcf2e);
+  fill: currentColor;
+}
+
+.first .has {
+  color: var(--faint);
+}
+
+.first .date {
+  padding: 0 6px;
+  border-radius: 5px;
+  background: var(--hover);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+.tag {
+  padding: 0 7px;
+  border: 1px solid var(--line);
+  border-radius: 99px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.sub {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.flag {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.flag svg {
+  width: 14px;
+  height: 14px;
+}
+
+.flag.late,
+.chip.late button {
+  color: var(--alarm);
+}
+
+/* Done, and on its way to the Logbook */
+.item.closed .title,
+.item.closed .sub {
+  color: var(--faint);
+}
+
+.item.closed .title {
+  text-decoration: line-through;
+  text-decoration-color: var(--line);
+}
+
+/* A to-do open for editing lifts off the list: its title, its notes and
+   its steps, and under them what it is set to and the buttons to set more. */
+.item.open {
+  margin: 10px 0;
+  padding: 9px 12px 8px 10px;
+  background: light-dark(white, color-mix(in oklab, var(--ink) 5%, var(--card)));
+  box-shadow: 0 0 0 0.5px var(--line), 0 12px 32px -12px light-dark(rgb(0 0 0 / 0.28), rgb(0 0 0 / 0.65));
+}
+
+.editor {
+  display: grid;
+  gap: 2px;
+}
+
+.editor input.title,
+.editor textarea,
+.step input:not([type]) {
+  padding: 3px 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  outline: none;
+}
+
+.editor input.title {
+  font-weight: 600;
+}
+
+.editor textarea {
+  min-height: 2.9em;
+  resize: none;
+  color: var(--muted);
+  overflow: hidden;
+}
+
+.steps:not(:empty) {
+  margin: 4px 0;
+  border-top: 1px solid var(--line);
+}
+
+.step {
+  display: flex;
+  gap: 9px;
+  border-bottom: 1px solid var(--line);
+}
+
+.step input[type="checkbox"] {
+  width: 14px;
+  height: 14px;
+  margin-top: 6px;
+  border-radius: 50%;
+}
+
+.step input:checked + input {
+  color: var(--faint);
+}
+
+.foot {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 4px;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 6px;
+  padding-bottom: 3px;
+}
+
+.chip {
+  display: flex;
+  align-items: center;
+  border-radius: 7px;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.chip:hover {
+  background: var(--hover);
+}
+
+.chip button {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 4px 3px 6px;
+  background: none;
+  box-shadow: none;
+}
+
+.chip svg {
+  width: 15px;
+  height: 15px;
+}
+
+.chip .x {
+  padding: 3px 6px 3px 2px;
+  color: var(--faint);
+  visibility: hidden;
+}
+
+.chip:hover .x,
+.chip:focus-within .x {
+  visibility: visible;
+}
+
+.chip.due button {
+  color: var(--due);
+}
+
+.tools {
+  flex: none;
+  display: flex;
+}
+
+.tools svg {
+  width: 17px;
+  height: 17px;
+}
+
+/* What a button under a to-do opens */
+.popover {
+  position: fixed;
+  z-index: 10;
+  display: grid;
+  gap: 2px;
+  min-width: 190px;
+  max-height: calc(100vh - 16px);
+  overflow-y: auto;
+  padding: 6px;
+  border-radius: 11px;
+  background: light-dark(white, color-mix(in oklab, var(--ink) 9%, var(--card)));
+  box-shadow: 0 0 0 0.5px var(--line), 0 14px 40px -10px rgb(0 0 0 / 0.4);
+}
+
+.popover button {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 5px 9px;
+  color: var(--ink);
+  text-align: left;
+}
+
+.popover label {
+  display: grid;
+  gap: 4px;
+  padding: 5px 9px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.popover label > * {
+  font-size: 14px;
+  color: var(--ink);
+}
+
+.popover > input {
+  margin-bottom: 4px;
+}
+
+/* ⌘/ puts the sidebar away. */
+body.bare {
+  grid-template-columns: minmax(0, 1fr);
+  padding-left: 8px;
+}
+
+body.bare.chatting {
+  grid-template-columns: minmax(0, 1fr) 348px;
+}
+
+body.bare #sidebar {
+  display: none;
+}
+
+body.bare main > header {
+  padding-left: 84px; /* past the window's buttons */
+}
+
+/* The bar under the list: what to do with it, or with the to-do open */
+#bar {
+  flex: none;
+  display: flex;
+  justify-content: center;
+  gap: 28px;
+  margin: 0 20px;
+  padding: 6px 0 8px;
+  border-top: 1px solid var(--line);
+}
+
+#bar button {
+  width: 46px;
+  height: 30px;
+  border-radius: 9px;
+  color: var(--muted);
+  transition: background 120ms, color 120ms;
+}
+
+#bar button:hover:not(:disabled) {
+  background: var(--hover);
+  color: var(--ink);
+}
+
+#bar button:active:not(:disabled) {
+  background: color-mix(in oklab, var(--ink) 12%, transparent);
+}
+
+#bar button:disabled {
+  opacity: 0.35;
+}
+
+#bar svg {
+  width: 18px;
+  height: 18px;
+}
+
+#bar #bar-trash,
+#bar #bar-more,
+#bar.editing #bar-new,
+#bar.editing #bar-when,
+#bar.editing #bar-find {
+  display: none;
+}
+
+#bar.editing #bar-trash,
+#bar.editing #bar-more {
+  display: inline-flex;
+}
+
+/* Sebastian */
+
+#chat > header {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 10px 6px 18px;
+}
+
+#chat h2 {
+  font-size: 15px;
+  font-weight: 600;
+}
+
+#log {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 8px 18px 12px;
+}
+
+#log:empty {
+  display: none;
+}
+
+#log li {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  line-height: 1.5;
+}
+
+#log .you {
+  align-self: flex-end;
+  max-width: 86%;
+  padding: 6px 12px;
+  border-radius: 14px 14px 4px 14px;
+  background: var(--tinted);
+}
+
+#log code {
+  padding: 1px 5px;
+  border-radius: 5px;
+  background: var(--hover);
+}
+
+#log .tool {
+  display: flex;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+#log .tool + .tool {
+  margin-top: -6px;
+}
+
+#log .tool::before {
+  content: "✓";
+  color: var(--accent);
+}
+
+#log .error {
+  color: var(--alarm);
+}
+
+/* While Sebastian is at it: three dots, after what he has said so far. */
+#chat[aria-busy="true"] #log::after {
+  content: "";
+  flex: none;
+  width: 26px;
+  height: 8px;
+  background: radial-gradient(circle, var(--muted) 3px, transparent 3.5px) 0 0 / 9px 8px repeat-x;
+  animation: wait 1.1s ease-in-out infinite;
+}
+
+@keyframes wait {
+  50% {
+    opacity: 0.25;
+  }
+}
+
+#greeting {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-end;
+  gap: 8px;
+  padding: 0 18px 14px;
+  color: var(--muted);
+}
+
+#greeting p {
+  margin-bottom: 4px;
+}
+
+#greeting button {
+  color: var(--ink);
+}
+
+#log:not(:empty) + #greeting {
+  display: none;
+}
+
+#ask {
+  flex: none;
+  display: flex;
+  align-items: flex-end;
+  gap: 6px;
+  margin: 0 12px 12px;
+  padding: 5px 5px 5px 4px;
+  border-radius: 12px;
+  background: var(--control);
+  box-shadow: var(--lift);
+}
+
+#ask:focus-within {
+  outline: 2px solid var(--accent);
+}
+
+#ask textarea {
+  max-height: 9em;
+  background: none;
+  box-shadow: none;
+  outline: none;
+  resize: none;
+}
+
+#ask button {
+  flex: none;
+  border-radius: 9px;
+}
+
+#chat[aria-busy="true"] #ask button {
+  opacity: 0.4;
+}
+
+/* Dialogs */
+
+dialog {
+  padding: 0;
+  border: 0;
+  border-radius: 14px;
+  background: var(--card);
+  color: var(--ink);
+  box-shadow: 0 0 0 0.5px var(--line), 0 24px 70px -12px rgb(0 0 0 / 0.45);
+}
+
+dialog::backdrop {
+  background: light-dark(rgb(0 0 0 / 0.16), rgb(0 0 0 / 0.4));
+}
+
+#palette {
+  width: min(560px, calc(100vw - 32px));
+  margin-top: 14vh;
+}
+
+#palette input {
+  padding: 14px 18px;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  outline: none;
+  font-size: 16px;
+}
+
+#palette-results {
+  max-height: 46vh;
+  overflow-y: auto;
+  padding: 6px;
+  border-top: 1px solid var(--line);
+}
+
+#palette-results li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+#palette-results li[aria-selected="true"] {
+  background: var(--tinted);
+}
+
+#palette-results .label {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+#palette-results .hint {
+  flex: none;
+}
+
+#settings {
+  width: min(600px, calc(100vw - 32px));
+  max-height: calc(100vh - 32px);
+}
+
+#settings form {
+  padding: 22px 24px;
+}
+
+#settings h2 {
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.tabs,
+.segments {
+  display: flex;
+  gap: 2px;
+  padding: 2px;
+  border-radius: 10px;
+  background: var(--hover);
+}
+
+.tabs {
+  margin: 14px 0 18px;
+}
+
+.segments {
+  justify-self: start;
+}
+
+.tabs button,
+.segments button {
+  flex: 1;
+  background: none;
+  box-shadow: none;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.tabs button[aria-selected="true"],
+.segments button[aria-pressed="true"] {
+  background: var(--control);
+  box-shadow: var(--lift);
+  color: var(--ink);
+  font-weight: 500;
+}
+
+fieldset {
+  display: grid;
+  gap: 6px;
+  min-height: 300px;
+  align-content: start;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+fieldset label {
+  margin-top: 6px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+label.check-line {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 14px;
+  color: var(--ink);
+}
+
+#themes {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(118px, 1fr));
+  gap: 10px;
+}
+
+/* A theme, shown as its window in small: the wash, and a card on it. */
+.theme {
+  display: grid;
+  gap: 6px;
+  padding: 0;
+  background: none;
+  box-shadow: none;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.theme .swatch {
+  display: block;
+  height: 66px;
+  padding: 9px;
+  border-radius: 11px;
+  box-shadow: 0 0 0 0.5px var(--line);
+}
+
+.theme .swatch span {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 100%;
+  padding: 0 9px;
+  border-radius: 7px;
+  font-size: 15px;
+  font-weight: 600;
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.12);
+}
+
+.theme .swatch i {
+  width: 6px;
+  height: 18px;
+  border-radius: 3px;
+}
+
+.theme[aria-pressed="true"] {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.theme[aria-pressed="true"] .swatch {
+  box-shadow: 0 0 0 2.5px var(--accent);
+}
+
+.pair {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px;
+}
+
+.pair.start {
+  grid-template-columns: auto minmax(0, 1fr);
+}
+
+.hint,
+#sync-result {
+  font-size: 12px;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+
+code {
+  font: 12px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+#mcp {
+  padding: 7px 10px;
+  border-radius: 8px;
+  background: var(--hover);
+  overflow-wrap: anywhere;
+  user-select: all;
+}
+
+#settings-error {
+  margin-top: 12px;
+  color: var(--alarm);
+}
+
+dialog .buttons {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+  }
+}
+
+/* A narrow window: the lists run along the top, and Sebastian covers the list. */
+@media (max-width: 760px) {
+  body,
+  body.chatting {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr);
+    gap: 8px;
+    padding: 0 8px 8px;
+  }
+
+  #sidebar {
+    flex-direction: row;
+    align-items: center;
+    gap: 4px;
+    padding: 8px 0 0 76px; /* past the window's buttons */
+    overflow-x: auto;
+  }
+
+  #sidebar ul {
+    display: flex;
+    gap: 2px;
+    margin: 0;
+  }
+
+  #sidebar #lists li {
+    margin: 0;
+  }
+
+  #sidebar .drag,
+  #sidebar .label,
+  #sidebar .finder span,
+  #sidebar footer p,
+  #projects,
+  #new-list {
+    display: none;
+  }
+
+  .finder {
+    margin: 0;
+  }
+
+  #sidebar footer {
+    margin: 0 0 0 auto;
+    padding: 0;
+  }
+
+  #chat {
+    position: fixed;
+    inset: 8px 8px 8px auto;
+    width: min(348px, calc(100vw - 16px));
+  }
+}
+
+/* Dragging: where the to-dos will go */
+.item.drop-before {
+  box-shadow: inset 0 2px 0 var(--accent);
+}
+
+.item.drop-after {
+  box-shadow: inset 0 -2px 0 var(--accent);
+}
+
+.drop,
+#sidebar button.drop {
+  background: color-mix(in oklab, var(--accent) 22%, transparent);
+  border-radius: 7px;
+}
+
+body.dragging .item {
+  user-select: none;
+}
+
+/* The calendar's events, above the day's to-dos */
+.event {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 20px 0 30px;
+  padding: 3px 0;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.event i {
+  flex: none;
+  width: 3px;
+  height: 14px;
+  border-radius: 2px;
+}
+
+.event .at {
+  min-width: 2.6em;
+  font-variant-numeric: tabular-nums;
+}
+
+.event .at:empty {
+  display: none;
+}
+
+/* Signs in a row: a reminder's time, a repeat */
+.has.reminder {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Canceled: a box with a cross rather than a check */
+input[type="checkbox"].canceled:checked {
+  opacity: 0.6;
+}
+
+/* A project in its area's list */
+.item.project-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: calc(100% - 40px);
+  padding: 6px 10px;
+  text-align: left;
+  background: none;
+  box-shadow: none;
+}
+
+.item.project-row:hover {
+  background: var(--control);
+}
+
+.item.project-row svg {
+  width: 18px;
+  height: 18px;
+  color: var(--muted);
+}
+
+/* The trash */
+.item.trashed {
+  align-items: center;
+}
+
+.item.trashed .kind svg {
+  width: 16px;
+  height: 16px;
+  color: var(--muted);
+}
+
+.item.trashed > button {
+  flex: none;
+  font-size: 12px;
+}
+
+/* Notes shown as Markdown, until they are clicked to be edited */
+.md {
+  cursor: text;
+  overflow-wrap: anywhere;
+  line-height: 1.45;
+}
+
+.md > * + * {
+  margin-top: 0.5em;
+}
+
+.md h4 {
+  font-size: 1em;
+  font-weight: 650;
+}
+
+.md ul,
+.md ol {
+  padding-left: 1.3em;
+}
+
+.md blockquote {
+  padding-left: 10px;
+  border-left: 3px solid var(--line);
+  color: var(--muted);
+}
+
+.md code,
+.md pre {
+  font-family: ui-monospace, Menlo, monospace;
+  font-size: 0.9em;
+  background: var(--control);
+  border-radius: 4px;
+}
+
+.md code {
+  padding: 0 3px;
+}
+
+.md pre {
+  padding: 6px 8px;
+  white-space: pre-wrap;
+}
+
+.md a {
+  color: var(--accent);
+  cursor: pointer;
+}
+
+#project-notes-view {
+  flex: none;
+  margin: 0 28px 8px 34px;
+  color: var(--muted);
+}
+
+.editor .md {
+  padding: 2px 0 4px;
+  font-size: 13.5px;
+}
+
+/* The month to pick a day from */
+.calendar {
+  padding: 4px 6px;
+}
+
+.calendar .month {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 4px;
+  font-size: 13px;
+}
+
+.calendar .month button {
+  padding: 2px 8px;
+}
+
+.calendar .days {
+  display: grid;
+  grid-template-columns: repeat(7, 28px);
+  gap: 1px;
+  font-size: 12px;
+  text-align: center;
+}
+
+.calendar .days span {
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.popover .calendar .days button {
+  justify-content: center;
+  height: 26px;
+  padding: 0;
+  border-radius: 6px;
+  font-variant-numeric: tabular-nums;
+}
+
+.popover .calendar .days button.other {
+  color: var(--muted);
+}
+
+.popover .calendar .days button:disabled {
+  opacity: 0.3;
+}
+
+.popover .calendar .days button[aria-pressed="true"] {
+  background: var(--accent);
+  color: white;
+}
+
+.calendar .days svg {
+  width: 13px;
+  height: 13px;
+  color: light-dark(#e8b923, #f0c94a);
+}
+
+.popover .meant {
+  font-weight: 600;
+}
+
+.popover label.reminder {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--ink);
+  font-size: 13px;
+}
+
+.popover label.reminder {
+  white-space: nowrap;
+}
+
+.popover label.reminder input {
+  width: 7.5em;
+  margin-left: auto;
+}
+
+input[type="time"].unset:not(:focus) {
+  color: transparent;
+}
+
+.popover .pair {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 9px;
+}
+
+.popover .pair input[type="number"] {
+  width: 4.5em;
+}
+
+.popover .hint {
+  padding: 0 9px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+/* Quick Entry: the new to-do, alone in its small window */
+body.quick {
+  display: block;
+  padding: 34px 12px 12px;
+}
+
+body.quick #sidebar,
+body.quick main > header,
+body.quick #filters,
+body.quick #bar,
+body.quick #empty,
+body.quick #chat,
+body.quick #project-notes,
+body.quick #project-notes-view {
+  display: none;
+}
+
+body.quick main {
+  height: 100%;
+}
+
+/* Printing: the list alone */
+@media print {
+  body {
+    display: block;
+    background: white;
+  }
+
+  #sidebar,
+  #chat,
+  #bar,
+  #filters,
+  .actions,
+  .tools,
+  .more {
+    display: none !important;
+  }
+
+  main {
+    box-shadow: none;
+  }
+}
+
+body.quick main {
+  background: none;
+  box-shadow: none;
+}
+
+/* Where the to-dos are kept: the first time, and in Settings */
+#welcome {
+  width: min(520px, calc(100vw - 32px));
+  max-height: calc(100vh - 32px);
+  padding: 24px;
+}
+
+#welcome h2 {
+  font-size: 20px;
+  font-weight: 700;
+}
+
+#welcome > .hint {
+  margin: 6px 0 16px;
+  font-size: 13px;
+}
+
+.places {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 8px;
+}
+
+.place {
+  display: grid;
+  gap: 3px;
+  padding: 10px 12px;
+  text-align: left;
+  border-radius: 10px;
+}
+
+.place[aria-pressed="true"] {
+  box-shadow: 0 0 0 2px var(--accent);
+}
+
+.place.github {
+  margin-top: 8px;
+  background: var(--control);
+}
+
+.place .pair {
+  margin-top: 6px;
+}
+
+#welcome-status {
+  margin-top: 10px;
+  font-size: 13px;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+
+#github-connect {
+  display: grid;
+  gap: 6px;
+}
+
+/* A to-do opens out of its row: the row's tint gives way to the card, which
+   reaches a little past the row and rises off the list. */
+.item.open {
+  margin-inline: -6px;
+  animation: lift 240ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@keyframes lift {
+  from {
+    margin-inline: 0;
+    background: var(--tinted);
+    box-shadow: 0 0 0 0 transparent;
+  }
+}
+
+/* And closes back into it, tinted as the one selected. */
+.item.settle {
+  animation: settle 240ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@keyframes settle {
+  from {
+    background: light-dark(white, color-mix(in oklab, var(--ink) 5%, var(--card)));
+    box-shadow: 0 0 0 0.5px var(--line), 0 12px 32px -12px light-dark(rgb(0 0 0 / 0.28), rgb(0 0 0 / 0.65));
+  }
+}
+
+/* A box checked fills with a little bounce. */
+input[type="checkbox"].pop:checked {
+  animation: pop 260ms cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+
+@keyframes pop {
+  from {
+    transform: scale(0.7);
+  }
+}
+
+.item .title,
+.item .sub {
+  transition: color 160ms;
+}
+
+/* The calendar's events, in a box above the to-dos */
+.events {
+  display: grid;
+  gap: 1px;
+  margin: 4px 10px 10px;
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: color-mix(in oklab, var(--ink) 4%, transparent);
+}
+
+.events .event {
+  margin: 0;
+  padding: 1px 0;
+}
+
+.events .event.more {
+  color: var(--muted);
+  padding-left: 11px;
+}
+
+.group.month {
+  font-size: 15px;
+  font-weight: 700;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .item.open,
+  .item.settle,
+  input[type="checkbox"].pop:checked {
+    animation: none;
+  }
+}
+
+/* The light fill inside an icon's outline */
+svg .tone {
+  fill: currentColor;
+  fill-opacity: 0.2;
+  stroke: none;
+}
+
+/* A button's tip: its name and key, and a line on what it does */
+.tip {
+  position: fixed;
+  z-index: 30;
+  display: grid;
+  gap: 2px;
+  max-width: 260px;
+  padding: 7px 11px 8px;
+  border-radius: 9px;
+  background: light-dark(rgb(255 255 255 / 0.97), color-mix(in oklab, var(--ink) 12%, var(--card)));
+  box-shadow: 0 0 0 0.5px var(--line), 0 8px 24px -8px rgb(0 0 0 / 0.3);
+  font-size: 12.5px;
+  line-height: 1.35;
+  color: var(--muted);
+  pointer-events: none;
+  animation: tip 140ms ease-out;
+}
+
+.tip b {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 14px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.tip kbd {
+  font: inherit;
+  font-weight: 400;
+  color: var(--muted);
+}
+
+@keyframes tip {
+  from {
+    opacity: 0;
+    transform: translateY(3px);
+  }
+}
