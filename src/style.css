@@ -872,9 +872,10 @@ body.bare main > header {
   display: none;
 }
 
+/* Shown again as the icon buttons they are: the icon in the middle. */
 #bar.editing #bar-trash,
 #bar.editing #bar-more {
-  display: inline-flex;
+  display: grid;
 }
 
 /* Sebastian */
