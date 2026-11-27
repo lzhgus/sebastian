@@ -91,7 +91,8 @@ type Item struct {
 // Parse reads an item from its file's content. The ID and the kind are the
 // file's name and folder, which Store.Load fills in.
 func Parse(data []byte) (Item, error) {
-	s := strings.ReplaceAll(string(data), "\r\n", "\n")
+	// Windows editors may end lines with \r\n, and start the file with a BOM.
+	s := strings.TrimPrefix(strings.ReplaceAll(string(data), "\r\n", "\n"), "\ufeff")
 	var it Item
 	if rest, ok := strings.CutPrefix(s, "---"); ok && strings.HasPrefix(rest, "\n") {
 		front, body, closed := strings.Cut(rest+"\n", "\n---\n")

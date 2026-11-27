@@ -277,3 +277,14 @@ func TestOrderAndTrash(t *testing.T) {
 		t.Fatalf("emptied: %+v, %v", trash, err)
 	}
 }
+
+// A file a Windows editor saved: a BOM, and \r\n at the ends of the lines.
+func TestParseWindowsFile(t *testing.T) {
+	it, err := Parse([]byte("\ufeff---\r\nstatus: open\r\nwhen: \"2026-12-01\"\r\n---\r\n# Renew passport\r\n\r\n- [ ] the form\r\n"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if it.Title != "Renew passport" || it.When != "2026-12-01" || it.Notes != "- [ ] the form" {
+		t.Errorf("got %q, when %q, notes %q", it.Title, it.When, it.Notes)
+	}
+}

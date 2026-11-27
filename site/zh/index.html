@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Sebastian：带管家的 Mac 待办清单</title>
-<meta name="description" content="Sebastian 是一款带管家的 Mac 待办清单：收件箱、今天、即将到来、项目和领域，都是你文件夹里的 Markdown 文件，由你选的 AI 模型帮你整理。免费、开源。">
+<title>Sebastian：带管家的待办清单，Mac 与 Windows 版</title>
+<meta name="description" content="Sebastian 是一款带管家的待办清单，适用于 Mac 和 Windows：收件箱、今天、即将到来、项目和领域，都是你文件夹里的 Markdown 文件，由你选的 AI 模型帮你整理。免费、开源。">
 <meta name="theme-color" content="#f8f3ec" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#1e1714" media="(prefers-color-scheme: dark)">
 <link rel="canonical" href="https://sebastian.lzhgus.com/zh/">
@@ -16,7 +16,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Sebastian">
 <meta property="og:title" content="Sebastian：带管家的待办清单">
-<meta property="og:description" content="待办是你文件夹里的 Markdown 文件，由你选的模型打理得井井有条。免费、开源，适用于 Mac。">
+<meta property="og:description" content="待办是你文件夹里的 Markdown 文件，由你选的模型打理得井井有条。免费、开源，适用于 Mac 和 Windows。">
 <meta property="og:url" content="https://sebastian.lzhgus.com/zh/">
 <meta property="og:image" content="https://sebastian.lzhgus.com/og.png">
 <meta property="og:image:width" content="1200">
@@ -27,7 +27,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Young+Serif&display=swap">
 <link rel="stylesheet" href="/styles.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Sebastian","applicationCategory":"ProductivityApplication","operatingSystem":"macOS 12+","downloadUrl":"https://sebastian.lzhgus.com/download/latest","license":"https://opensource.org/licenses/MIT","url":"https://sebastian.lzhgus.com/zh/","inLanguage":"zh-CN","codeRepository":"https://github.com/lzhgus/sebastian","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Sebastian","applicationCategory":"ProductivityApplication","operatingSystem":"macOS 12+, Windows 10+","downloadUrl":"https://sebastian.lzhgus.com/download/latest","license":"https://opensource.org/licenses/MIT","url":"https://sebastian.lzhgus.com/zh/","inLanguage":"zh-CN","codeRepository":"https://github.com/lzhgus/sebastian","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
 </head>
 <body>
 <a class="skip" href="#main">跳到正文</a>
@@ -47,10 +47,12 @@
         <h1>待办清单，<br>配一位<em>管家</em>。</h1>
         <p class="lede">收件箱、今天、即将到来、项目和领域，都以 Markdown 文件存在你自己的文件夹里。管家 Sebastian 由你选的模型担任，你一开口，它就读这些文件，替你整理妥当。</p>
         <div class="cta">
-          <a class="btn btn-main" href="/download/latest"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></svg>下载 Mac 版</a>
+          <a class="btn btn-main mac-only" href="/download/latest"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></svg>下载 Mac 版</a>
+          <a class="btn btn-main win-only" href="/download/latest-windows" data-arm="/download/latest-windows-arm64"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></svg>下载 Windows 版</a>
           <a class="btn btn-quiet" href="https://github.com/lzhgus/sebastian">查看源码</a>
         </div>
-        <p class="dl-meta">免费开源 · macOS 12+ · Apple 芯片与 Intel 通用 · 已签名并经 Apple 公证</p>
+        <p class="dl-meta mac-only">免费开源 · macOS 12+ · Apple 芯片与 Intel 通用 · 已签名并经 Apple 公证 · 也有 <a href="/download/latest-windows" data-arm="/download/latest-windows-arm64">Windows 版</a></p>
+        <p class="dl-meta win-only">免费开源 · Windows 10 和 11 · x64 与 Arm 通用 · 也有 <a href="/download/latest">Mac 版</a></p>
       </div>
       <aside class="card-note" aria-label="Sebastian 整理收件箱的结果">
         <p class="from">收件箱已整理：</p>
@@ -148,17 +150,21 @@
   <div class="install" id="download">
     <div class="wrap">
       <h2>请 Sebastian 来当管家，分文不取。</h2>
-      <p class="lede">MIT 协议。一个应用同时支持 Apple 芯片和 Intel 芯片的 Mac，已签名并经 Apple 公证，还会自动更新。</p>
+      <p class="lede">MIT 协议。Mac 版同时支持 Apple 芯片和 Intel，已签名并经 Apple 公证；Windows 版支持 x64 和 Arm。都会自动更新。</p>
       <div class="row">
-        <a class="btn btn-main" href="/download/latest"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></svg>下载 Mac 版</a>
+        <a class="btn btn-main mac-only" href="/download/latest"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></svg>下载 Mac 版</a>
+          <a class="btn btn-main win-only" href="/download/latest-windows" data-arm="/download/latest-windows-arm64"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></svg>下载 Windows 版</a>
         <a href="https://github.com/lzhgus/sebastian">GitHub 上的源码</a>
       </div>
-      <p class="dl-meta">需要 macOS 12 或更新版本</p>
+      <p class="dl-meta mac-only">需要 macOS 12 或更新版本 · 也有 <a href="/download/latest-windows" data-arm="/download/latest-windows-arm64">Windows 版</a></p>
+      <p class="dl-meta win-only">需要 Windows 10 或更新版本 · 也有 <a href="/download/latest">Mac 版</a></p>
       <div class="steps">
-        <div><h3>1. 打开 DMG</h3><p>把 Sebastian 拖进“应用程序”，然后打开。</p></div>
-        <div><h3>2. 选好文件夹</h3><p>这台 Mac、云盘或私有 GitHub 仓库都行，之后可以在设置里改。</p></div>
-        <div><h3>3. 或者用终端</h3><p>安装最新版本，并校验签名：</p>
-          <div class="cmd"><code>curl -fsSL https://sebastian.lzhgus.com/download/install.sh | sh</code><button class="copy" type="button" data-copy="curl -fsSL https://sebastian.lzhgus.com/download/install.sh | sh" data-done="已复制">复制</button></div>
+        <div class="mac-only"><h3>1. 打开 DMG</h3><p>把 Sebastian 拖进“应用程序”，然后打开。</p></div>
+        <div class="win-only"><h3>1. 运行安装程序</h3><p>安装程序暂时还没有签名：如果 Windows 提示“已保护你的电脑”，点“更多信息”，再点“仍要运行”。</p></div>
+        <div><h3>2. 选好文件夹</h3><p>这台电脑、云盘或私有 GitHub 仓库都行，之后可以在设置里改。</p></div>
+        <div><h3>3. 或者用终端</h3><p>安装最新版本，运行前先校验：</p>
+          <div class="cmd mac-only"><code>curl -fsSL https://sebastian.lzhgus.com/download/install.sh | sh</code><button class="copy" type="button" data-copy="curl -fsSL https://sebastian.lzhgus.com/download/install.sh | sh" data-done="已复制">复制</button></div>
+          <div class="cmd win-only"><code>irm https://sebastian.lzhgus.com/download/install.ps1 | iex</code><button class="copy" type="button" data-copy="irm https://sebastian.lzhgus.com/download/install.ps1 | iex" data-done="已复制">复制</button></div>
         </div>
       </div>
     </div>

@@ -1,5 +1,16 @@
-// Sections come into view, the calling card ticks its to-dos off, the commands copy.
+// Windows visitors get the Windows installer (Arm's on Arm), sections come into view,
+// the calling card ticks its to-dos off, the commands copy.
 (function () {
+  // ponytail: x64's installer for a Windows browser that won't say (Firefox); it runs on Arm too.
+  if (/Windows/.test(navigator.userAgent)) {
+    document.documentElement.classList.add('win');
+    if (navigator.userAgentData && navigator.userAgentData.getHighEntropyValues) {
+      navigator.userAgentData.getHighEntropyValues(['architecture']).then(function (v) {
+        if (v.architecture === 'arm') document.querySelectorAll('[data-arm]').forEach(function (a) { a.href = a.dataset.arm; });
+      }, function () {});
+    }
+  }
+
   var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   var io = !still && 'IntersectionObserver' in window && new IntersectionObserver(function (es) {

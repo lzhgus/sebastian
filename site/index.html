@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Sebastian: a to-do list with a butler, for the Mac</title>
-<meta name="description" content="Sebastian is a to-do list for the Mac with a butler: Inbox, Today, Upcoming, projects and areas over a folder of Markdown files, sorted out by the AI model of your choosing. Free and open source.">
+<title>Sebastian: a to-do list with a butler, for Mac and Windows</title>
+<meta name="description" content="Sebastian is a to-do list for Mac and Windows with a butler: Inbox, Today, Upcoming, projects and areas over a folder of Markdown files, sorted out by the AI model of your choosing. Free and open source.">
 <meta name="theme-color" content="#f8f3ec" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#1e1714" media="(prefers-color-scheme: dark)">
 <link rel="canonical" href="https://sebastian.lzhgus.com/">
@@ -16,7 +16,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Sebastian">
 <meta property="og:title" content="Sebastian: a to-do list with a butler">
-<meta property="og:description" content="Your to-dos as Markdown files in a folder of yours, kept in order by the model you choose. Free and open source, for the Mac.">
+<meta property="og:description" content="Your to-dos as Markdown files in a folder of yours, kept in order by the model you choose. Free and open source, for Mac and Windows.">
 <meta property="og:url" content="https://sebastian.lzhgus.com/">
 <meta property="og:image" content="https://sebastian.lzhgus.com/og.png">
 <meta property="og:image:width" content="1200">
@@ -27,7 +27,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Young+Serif&display=swap">
 <link rel="stylesheet" href="/styles.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Sebastian","applicationCategory":"ProductivityApplication","operatingSystem":"macOS 12+","downloadUrl":"https://sebastian.lzhgus.com/download/latest","license":"https://opensource.org/licenses/MIT","url":"https://sebastian.lzhgus.com/","codeRepository":"https://github.com/lzhgus/sebastian","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Sebastian","applicationCategory":"ProductivityApplication","operatingSystem":"macOS 12+, Windows 10+","downloadUrl":"https://sebastian.lzhgus.com/download/latest","license":"https://opensource.org/licenses/MIT","url":"https://sebastian.lzhgus.com/","codeRepository":"https://github.com/lzhgus/sebastian","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -47,10 +47,12 @@
         <h1>A to-do list with a <em>butler</em>.</h1>
         <p class="lede">Inbox, Today, Upcoming, projects and areas, kept as Markdown files in a folder of yours. Sebastian, the model of your choosing, reads them and puts them in order when you ask.</p>
         <div class="cta">
-          <a class="btn btn-main" href="/download/latest"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></svg>Download for Mac</a>
+          <a class="btn btn-main mac-only" href="/download/latest"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></svg>Download for Mac</a>
+          <a class="btn btn-main win-only" href="/download/latest-windows" data-arm="/download/latest-windows-arm64"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></svg>Download for Windows</a>
           <a class="btn btn-quiet" href="https://github.com/lzhgus/sebastian">Read the code</a>
         </div>
-        <p class="dl-meta">Free and open source · macOS 12+ · Apple silicon and Intel · signed and notarized</p>
+        <p class="dl-meta mac-only">Free and open source · macOS 12+ · Apple silicon and Intel · signed and notarized · also <a href="/download/latest-windows" data-arm="/download/latest-windows-arm64">for Windows</a></p>
+        <p class="dl-meta win-only">Free and open source · Windows 10 and 11 · x64 and Arm · also <a href="/download/latest">for Mac</a></p>
       </div>
       <aside class="card-note" aria-label="What Sebastian did with the Inbox">
         <p class="from">Your Inbox, sorted out:</p>
@@ -148,17 +150,21 @@
   <div class="install" id="download">
     <div class="wrap">
       <h2>Take Sebastian on. It costs nothing.</h2>
-      <p class="lede">MIT licensed. One app for Apple silicon and Intel Macs, signed and notarized by Apple, and it updates itself.</p>
+      <p class="lede">MIT licensed. For Macs, Apple silicon and Intel, signed and notarized by Apple, and for Windows PCs, x64 and Arm. It updates itself.</p>
       <div class="row">
-        <a class="btn btn-main" href="/download/latest"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></svg>Download for Mac</a>
+        <a class="btn btn-main mac-only" href="/download/latest"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></svg>Download for Mac</a>
+          <a class="btn btn-main win-only" href="/download/latest-windows" data-arm="/download/latest-windows-arm64"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></svg>Download for Windows</a>
         <a href="https://github.com/lzhgus/sebastian">Source on GitHub</a>
       </div>
-      <p class="dl-meta">macOS 12 or newer</p>
+      <p class="dl-meta mac-only">macOS 12 or newer · also <a href="/download/latest-windows" data-arm="/download/latest-windows-arm64">for Windows</a></p>
+      <p class="dl-meta win-only">Windows 10 or newer · also <a href="/download/latest">for Mac</a></p>
       <div class="steps">
-        <div><h3>1. Open the DMG</h3><p>Drag Sebastian to Applications and open it.</p></div>
-        <div><h3>2. Choose the folder</h3><p>This Mac, a cloud drive, or a private GitHub repository. Settings can change it later.</p></div>
-        <div><h3>3. Or use the terminal</h3><p>Installs the latest version, its signature checked:</p>
-          <div class="cmd"><code>curl -fsSL https://sebastian.lzhgus.com/download/install.sh | sh</code><button class="copy" type="button" data-copy="curl -fsSL https://sebastian.lzhgus.com/download/install.sh | sh" data-done="Copied">Copy</button></div>
+        <div class="mac-only"><h3>1. Open the DMG</h3><p>Drag Sebastian to Applications and open it.</p></div>
+        <div class="win-only"><h3>1. Run the installer</h3><p>It isn’t signed yet: if Windows says it protected your PC, choose More info, then Run anyway.</p></div>
+        <div><h3>2. Choose the folder</h3><p>This computer, a cloud drive, or a private GitHub repository. Settings can change it later.</p></div>
+        <div><h3>3. Or use the terminal</h3><p>Installs the latest version, checked before it runs:</p>
+          <div class="cmd mac-only"><code>curl -fsSL https://sebastian.lzhgus.com/download/install.sh | sh</code><button class="copy" type="button" data-copy="curl -fsSL https://sebastian.lzhgus.com/download/install.sh | sh" data-done="Copied">Copy</button></div>
+          <div class="cmd win-only"><code>irm https://sebastian.lzhgus.com/download/install.ps1 | iex</code><button class="copy" type="button" data-copy="irm https://sebastian.lzhgus.com/download/install.ps1 | iex" data-done="Copied">Copy</button></div>
         </div>
       </div>
     </div>

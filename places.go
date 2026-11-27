@@ -1,15 +1,19 @@
 package main
 
 import (
+	"cmp"
+	"encoding/json"
 	"io/fs"
 	"os"
 	"path/filepath"
+	"runtime"
+	"slices"
 	"strings"
 
 	"github.com/lzhgus/sebastian/core"
 )
 
-// Place is somewhere to keep the to-dos' folder: this Mac, or a cloud drive
+// Place is somewhere to keep the to-dos' folder: this computer, or a cloud drive
 // whose app is installed, which then syncs it.
 type Place struct {
 	ID    string `json:"id"`
@@ -20,6 +24,17 @@ type Place struct {
 // Places returns where the to-dos can be kept on this computer.
 func (b *Butler) Places() []Place {
 	home, _ := os.UserHomeDir()
+	if runtime.GOOS == "windows" {
+		var roots []string // Google Drive's drive, G: unless the user chose another letter
+		for c := 'D'; c <= 'Z'; c++ {
+			roots = append(roots, string(c)+`:\`)
+		}
+		return windowsPlaces(home, os.Getenv("LOCALAPPDATA"), os.Getenv("OneDrive"), roots)
+	}
+	return macPlaces(home)
+}
+
+func macPlaces(home string) []Place {
 	out := []Place{{"mac", "This Mac", core.DefaultDir()}}
 	if d := filepath.Join(home, "Library", "Mobile Documents", "com~apple~CloudDocs"); isDir(d) {
 		out = append(out, Place{"icloud", "iCloud Drive", filepath.Join(d, "Sebastian")})
@@ -30,13 +45,8 @@ func (b *Butler) Places() []Place {
 	for _, d := range drives {
 		switch name := filepath.Base(d); {
 		case strings.HasPrefix(name, "GoogleDrive"):
-			// "My Drive" is named in the system's language: the first folder that isn't the shared ones.
-			mine, _ := os.ReadDir(d)
-			for _, e := range mine {
-				if e.IsDir() && !strings.HasPrefix(e.Name(), ".") && !strings.Contains(strings.ToLower(e.Name()), "shared") && !strings.Contains(e.Name(), "共享") {
-					out = append(out, Place{"google", "Google Drive", filepath.Join(d, e.Name(), "Sebastian")})
-					break
-				}
+			if mine := myDrive(d); mine != "" {
+				out = append(out, Place{"google", "Google Drive", filepath.Join(mine, "Sebastian")})
 			}
 		case strings.HasPrefix(name, "OneDrive"):
 			out = append(out, Place{"onedrive", "OneDrive", filepath.Join(d, "Sebastian")})
@@ -45,6 +55,55 @@ func (b *Butler) Places() []Place {
 		}
 	}
 	return out
+}
+
+// windowsPlaces finds the drives where their Windows apps keep them: iCloud
+// in ~/iCloudDrive, OneDrive where its app says (%OneDrive%), Dropbox where
+// its info.json says or in ~/Dropbox, and Google Drive in a drive of its own
+// (one of roots, which has .shortcut-targets-by-id) or in ~/My Drive.
+func windowsPlaces(home, localAppData, oneDrive string, roots []string) []Place {
+	out := []Place{{"mac", "This PC", core.DefaultDir()}}
+	if d := filepath.Join(home, "iCloudDrive"); isDir(d) {
+		out = append(out, Place{"icloud", "iCloud Drive", filepath.Join(d, "Sebastian")})
+	}
+	for _, root := range roots {
+		if isDir(filepath.Join(root, ".shortcut-targets-by-id")) {
+			if mine := myDrive(root); mine != "" {
+				out = append(out, Place{"google", "Google Drive", filepath.Join(mine, "Sebastian")})
+				break
+			}
+		}
+	}
+	if d := filepath.Join(home, "My Drive"); isDir(d) && !slices.ContainsFunc(out, func(p Place) bool { return p.ID == "google" }) {
+		out = append(out, Place{"google", "Google Drive", filepath.Join(d, "Sebastian")})
+	}
+	if oneDrive != "" && isDir(oneDrive) {
+		out = append(out, Place{"onedrive", "OneDrive", filepath.Join(oneDrive, "Sebastian")})
+	}
+	dropbox := filepath.Join(home, "Dropbox")
+	var info struct {
+		Personal struct{ Path string } `json:"personal"`
+		Business struct{ Path string } `json:"business"`
+	}
+	if data, err := os.ReadFile(filepath.Join(localAppData, "Dropbox", "info.json")); err == nil && json.Unmarshal(data, &info) == nil {
+		dropbox = cmp.Or(info.Personal.Path, info.Business.Path, dropbox)
+	}
+	if isDir(dropbox) {
+		out = append(out, Place{"dropbox", "Dropbox", filepath.Join(dropbox, "Sebastian")})
+	}
+	return out
+}
+
+// myDrive is the "My Drive" folder of a Google Drive, which is named in the
+// system's language: the first folder that isn't hidden or the shared ones.
+func myDrive(drive string) string {
+	entries, _ := os.ReadDir(drive)
+	for _, e := range entries {
+		if n := e.Name(); e.IsDir() && !strings.HasPrefix(n, ".") && !strings.HasPrefix(n, "$") && !strings.Contains(strings.ToLower(n), "shared") && !strings.Contains(n, "共享") && n != "System Volume Information" {
+			return filepath.Join(drive, n)
+		}
+	}
+	return ""
 }
 
 func isDir(path string) bool {

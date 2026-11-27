@@ -7,6 +7,16 @@ import { markdown } from "./markdown";
 
 const $ = <T extends HTMLElement = HTMLElement>(selector: string) => document.querySelector<T>(selector)!;
 
+// The keys are written as a Mac's, ⌘⇧T; elsewhere they are spelled out, as
+// Ctrl+Shift+T, the page's own (kbd and titles) once at the start.
+const mac = navigator.userAgent.includes("Mac");
+const MODS: Record<string, string> = { "⌘": "Ctrl+", "⌃": "Ctrl+", "⌥": "Alt+", "⇧": "Shift+", "⌫": "Backspace", "↵": "Enter" };
+const keyLabel = (s: string) => (mac ? s : s.replace(/[⌘⌃⌥⇧⌫↵]/g, (c) => MODS[c]!));
+if (!mac) {
+  for (const k of document.querySelectorAll("kbd")) k.textContent = keyLabel(k.textContent ?? "");
+  for (const t of document.querySelectorAll<HTMLElement>("[title]")) t.title = keyLabel(t.title);
+}
+
 // el makes an element with the properties given. The properties are loosely
 // typed: checking them against each tag's own is more than the compiler can
 // hold for the lists of children built here.
@@ -79,7 +89,7 @@ for (const type of ["pointerdown", "keydown", "scroll"]) addEventListener(type, 
 
 // tip gives a button its tip, and the name a screen reader says.
 function tip<T extends HTMLElement>(node: T, name: string, key = "", more = "") {
-  Object.assign(node.dataset, { tip: name, key, more });
+  Object.assign(node.dataset, { tip: name, key: keyLabel(key), more: keyLabel(more) });
   node.setAttribute("aria-label", name);
   node.removeAttribute("title");
   return node;
@@ -1308,7 +1318,7 @@ function pick(i: number) {
   picked = Math.max(0, Math.min(i, choices.length - 1));
   $("#palette-results").replaceChildren(
     ...choices.map((c, n) => {
-      const line = el("li", { className: c.kind, role: "option", onclick: () => go(c) }, icon(c.kind), el("span", { className: "label" }, c.label), el("kbd", { className: "hint" }, c.hint ?? ""));
+      const line = el("li", { className: c.kind, role: "option", onclick: () => go(c) }, icon(c.kind), el("span", { className: "label" }, c.label), el("kbd", { className: "hint" }, keyLabel(c.hint ?? "")));
       line.setAttribute("aria-selected", String(n === picked));
       return line;
     }),
@@ -1445,8 +1455,8 @@ const chosenSettings = (): Settings => ({
 });
 
 const PLACES: Record<string, string> = {
-  mac: "On this Mac alone, in ~/Sebastian.",
-  icloud: "On your Macs signed in to iCloud.",
+  mac: mac ? "On this Mac alone, in ~/Sebastian." : "On this PC alone, in Sebastian in your user folder.",
+  icloud: mac ? "On your Macs signed in to iCloud." : "On your Macs and PCs signed in to iCloud.",
   google: "Wherever you use Google Drive.",
   onedrive: "Wherever you use OneDrive.",
   dropbox: "Wherever you use Dropbox.",
@@ -1537,6 +1547,7 @@ async function openSettings() {
   github(s);
   field("auto-sync").checked = s.autoSync;
   field("show-calendar").checked = !!localStorage.getItem("calendar");
+  field("show-calendar").parentElement!.hidden = !mac; // the calendar module is macOS's (calendar/)
   field<HTMLSelectElement>("provider").value = s.provider;
   field("base-url").value = s.baseURL;
   field("api-key").value = "";

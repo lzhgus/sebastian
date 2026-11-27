@@ -82,6 +82,9 @@ p { margin: 0; text-wrap: pretty; }
 @media (hover: hover) { .btn-main:hover { background: var(--terra-deep); } }
 .btn-quiet { color: var(--ink); background: var(--terra-wash); }
 .btn svg { flex: none; }
+/* Mac or Windows: site.js marks Windows visitors with html.win. */
+html:not(.win) .win-only, html.win .mac-only { display: none !important; }
+.dl-meta a { color: inherit; }
 .dl-meta { font-size: 14px; color: var(--ink-3); margin-top: 12px; font-variant-numeric: tabular-nums; }
 
 /* Hero: the words, the calling card, then the window itself. */

@@ -9,7 +9,7 @@ set -eu
 cd "$(dirname "$0")/.."
 tmp=$(mktemp -d)
 sock="$tmp/app.sock"
-GOFLAGS=-tags=e2e bunx mygo build -debug -skip-dmg -o "$tmp/build" >/dev/null 2>&1
+SEBASTIAN_E2E=1 GOFLAGS=-tags=e2e bunx mygo build -debug -skip-dmg -o "$tmp/build" >/dev/null 2>&1
 go build -o "$tmp/drive" github.com/egoist/mygo/plugins/automation/cmd/mygo-automation
 mkdir -p "$tmp/home/Sebastian"
 HOME="$tmp/home" MYGO_AUTOMATION="$sock" "$tmp/build/darwin-arm64/Sebastian.app/Contents/MacOS/Sebastian" >"$tmp/app.log" 2>&1 &
@@ -18,7 +18,7 @@ trap 'kill $app 2>/dev/null; rm -rf "$tmp"' EXIT
 sleep 4
 export MYGO_AUTOMATION="$sock"
 "$tmp/drive" open --socket "$sock" >/dev/null
-"$tmp/drive" eval '(()=>{localStorage.setItem("list","inbox"); location.reload(); return 1})()' >/dev/null
+"$tmp/drive" eval '(()=>{localStorage.clear(); localStorage.setItem("list","inbox"); location.reload(); return 1})()' >/dev/null
 sleep 2
 # The suite runs longer than one call waits: it is started, and its result read when done.
 { printf 'globalThis.__suite = "running"; '; sed '$d' e2e/suite.js; printf '})().then((r) => (globalThis.__suite = r)); 1\n'; } >"$tmp/run.js"

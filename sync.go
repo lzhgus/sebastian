@@ -105,7 +105,7 @@ func connect(dir, name, url string) (string, error) {
 		}
 		cmd := exec.Command(gh, "repo", "create", name, "--private", "--source", dir, "--remote", "origin", "--description", "To-dos kept by Sebastian")
 		cmd.Dir = dir
-		cmd.Env = append(os.Environ(), "PATH="+filepath.Dir(gh)+":"+os.Getenv("PATH"), "GH_PROMPT_DISABLED=1")
+		cmd.Env = append(os.Environ(), "PATH="+filepath.Dir(gh)+string(os.PathListSeparator)+os.Getenv("PATH"), "GH_PROMPT_DISABLED=1")
 		if out, err := cmd.CombinedOutput(); err != nil {
 			return "", fmt.Errorf("gh repo create: %s", bytes.TrimSpace(out))
 		}
@@ -124,7 +124,7 @@ func ghPath() (string, error) {
 			return p, nil
 		}
 	}
-	return "", errors.New("the GitHub CLI isn't installed: install it (brew install gh), sign in with gh auth login, and try again; or paste the address of a repository you made")
+	return "", errors.New("the GitHub CLI isn't installed: install it (cli.github.com), sign in with gh auth login, and try again; or paste the address of a repository you made")
 }
 
 // remote is the address the folder syncs with, or "" when it syncs with none.

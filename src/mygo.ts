@@ -31,7 +31,7 @@ export interface Listing {
 }
 
 /**
- * Place is somewhere to keep the to-dos' folder: this Mac, or a cloud drive
+ * Place is somewhere to keep the to-dos' folder: this computer, or a cloud drive
  * whose app is installed, which then syncs it.
  */
 export interface Place {

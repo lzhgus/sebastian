@@ -15,6 +15,18 @@ or newer, Apple silicon and Intel, or from the terminal:
 curl -fsSL https://sebastian.lzhgus.com/download/install.sh | sh
 ```
 
+**[Download for Windows](https://sebastian.lzhgus.com/download/latest-windows)**,
+Windows 10 or newer ([Arm](https://sebastian.lzhgus.com/download/latest-windows-arm64)),
+or from PowerShell:
+
+```powershell
+irm https://sebastian.lzhgus.com/download/install.ps1 | iex
+```
+
+The Windows installer isn't signed yet, so SmartScreen asks first: More info,
+then Run anyway. On Windows the keys are Ctrl's where the Mac's are ⌘, and the
+calendar's events aren't shown.
+
 ## Run it
 
 With Go 1.27.4+ and [Bun](https://bun.sh):
@@ -100,7 +112,7 @@ The first time it opens, the app asks where to keep them, and Settings ›
 To-dos can move them later (they are copied to a folder that has none, and
 left where they were):
 
-- **This Mac**: `~/Sebastian`.
+- **This Mac** (This PC on Windows): `~/Sebastian`.
 - **iCloud Drive, Google Drive, OneDrive or Dropbox**, those installed: a
   `Sebastian` folder in the drive, which the drive's app syncs.
 - **A private GitHub repository**: the folder becomes a git repository, and
@@ -135,8 +147,9 @@ claude mcp add sebastian -- sebastian-mcp -dir ~/Sebastian
 ## Releasing
 
 Bump `version` in `mygo.config.ts`, then `scripts/release.sh`: it builds the
-universal app, signs it with the Developer ID, has Apple notarize it, and
-uploads the DMG and the update to the R2 bucket behind
+universal app, signs it with the Developer ID, has Apple notarize it, builds
+the Windows installers (NSIS: `brew install makensis`), and uploads them and
+the updates to the R2 bucket behind
 [sebastian.lzhgus.com](https://sebastian.lzhgus.com) (`site/`, `functions/`,
 `wrangler.toml`), the manifest last. Installed apps find it within a day, or
 at once from Sebastian › Check for Updates…. Deploy the site with
