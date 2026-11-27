@@ -330,7 +330,9 @@ function draw() {
   const title = $<HTMLInputElement>("#title");
   title.readOnly = !holder;
   if (document.activeElement !== title) title.value = name;
-  title.onchange = () => holder && title.value.trim() && run(Butler.save([{ ...holder, title: title.value.trim() }]));
+  title.onchange = () => {
+    if (holder && title.value.trim()) run(Butler.save([{ ...holder, title: title.value.trim() }]));
+  };
   document.title = name + " – Sebastian";
   $("#list-more").hidden = !holder;
   $("#problems").hidden = !data.problems;
@@ -961,7 +963,9 @@ function editor(todo: Todo) {
         });
       const under = el("input", { value: t.heading, placeholder: "None" });
       under.onchange = () => change((t) => (t.heading = under.value.trim()));
-      under.onkeydown = (e) => e.key === "Enter" && !e.isComposing && (under.blur(), done());
+      under.onkeydown = (e) => {
+        if (e.key === "Enter" && !e.isComposing) (under.blur(), done());
+      };
       popover(from, el("label", {}, "Project or area", to), el("label", {}, "Under the heading", under));
     } else if (what === "checklist") {
       if (!list_.at(-1) || list_.at(-1)!.text.trim()) list_.push({ done: false, text: "" });
@@ -1095,7 +1099,10 @@ $("#new-list").addEventListener("click", () => {
     dismiss();
     Butler.addProject(kind, name.value).then((id) => select(kind + ":" + id), fail);
   };
-  name.onkeydown = (e) => e.key === "Enter" && !e.isComposing && make(e.shiftKey ? "area" : "project")();
+  // A handler of on… that returns false cancels the key: this one returns nothing.
+  name.onkeydown = (e) => {
+    if (e.key === "Enter" && !e.isComposing) make(e.shiftKey ? "area" : "project")();
+  };
   popover($("#new-list"), name, el("button", { type: "button", className: "quiet", onclick: make("project") }, icon("project"), "New Project"), el("button", { type: "button", className: "quiet", onclick: make("area") }, icon("area"), "New Area"));
 });
 
@@ -1320,6 +1327,7 @@ async function openPalette(typed = "") {
   everything = [];
   fill();
   palette.showModal();
+  query.setSelectionRange(typed.length, typed.length); // the letters typed next follow the first
   everything = await Butler.list("all").then(
     (l) => l.items,
     () => [],
