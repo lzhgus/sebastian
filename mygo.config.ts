@@ -12,7 +12,21 @@ export default defineConfig({
   frontendDist: "dist",
   bindings: "src/mygo.ts",
   out: "build",
+  // The app checks sebastian.lzhgus.com for a newer version (plugins/updater
+  // in main.go); scripts/release.sh signs and uploads it there.
+  updates: {
+    publicKey: "WdkV3eacmJl5C9C+aXV8uLG+zcfRw+RdDI4H9lGeQzE=",
+    url: "https://sebastian.lzhgus.com/download",
+    deltas: 0, // ponytail: whole-app updates (~14 MB); deltas when they get big
+  },
   macos: {
+    minimumSystemVersion: "12.0",
+    // Ad hoc unless scripts/release.sh sets them: a Developer ID, and the
+    // notarytool keychain profile.
+    signingIdentity: process.env.MACOS_SIGNING_IDENTITY ?? "-",
+    notarize: process.env.NOTARY_PROFILE
+      ? { keychainProfile: process.env.NOTARY_PROFILE }
+      : undefined,
     // Usage descriptions of the calendar module (calendar/), which reads
     // events with EventKit; its swift/Entitlements.plist adds the
     // entitlement the hardened runtime needs.

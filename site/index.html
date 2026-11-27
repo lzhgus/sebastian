@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sebastian: a to-do list with a butler, for the Mac</title>
+<meta name="description" content="Sebastian is a to-do list for the Mac with a butler: Inbox, Today, Upcoming, projects and areas over a folder of Markdown files, sorted out by the AI model of your choosing. Free and open source.">
+<meta name="theme-color" content="#f8f3ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1e1714" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://sebastian.lzhgus.com/">
+<link rel="alternate" hreflang="en" href="https://sebastian.lzhgus.com/">
+<link rel="alternate" hreflang="zh-CN" href="https://sebastian.lzhgus.com/zh/">
+<link rel="alternate" hreflang="x-default" href="https://sebastian.lzhgus.com/">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Sebastian">
+<meta property="og:title" content="Sebastian: a to-do list with a butler">
+<meta property="og:description" content="Your to-dos as Markdown files in a folder of yours, kept in order by the model you choose. Free and open source, for the Mac.">
+<meta property="og:url" content="https://sebastian.lzhgus.com/">
+<meta property="og:image" content="https://sebastian.lzhgus.com/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://sebastian.lzhgus.com/og.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Young+Serif&display=swap">
+<link rel="stylesheet" href="/styles.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Sebastian","applicationCategory":"ProductivityApplication","operatingSystem":"macOS 12+","downloadUrl":"https://sebastian.lzhgus.com/download/latest","license":"https://opensource.org/licenses/MIT","url":"https://sebastian.lzhgus.com/","codeRepository":"https://github.com/lzhgus/sebastian","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/"><img src="/logo-192.png" width="34" height="34" alt=""> Sebastian</a>
+    <a class="plain" href="/zh/" hreflang="zh-CN" lang="zh-CN">中文</a>
+    <a class="plain gh" href="https://github.com/lzhgus/sebastian"><svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38v-1.49c-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg><span>GitHub</span></a>
+  </div>
+</header>
+
+<main id="main">
+  <div class="hero wrap">
+    <div class="hero-grid">
+      <div>
+        <h1>A to-do list with a <em>butler</em>.</h1>
+        <p class="lede">Inbox, Today, Upcoming, projects and areas, kept as Markdown files in a folder of yours. Sebastian, the model of your choosing, reads them and puts them in order when you ask.</p>
+        <div class="cta">
+          <a class="btn btn-main" href="/download/latest"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></svg>Download for Mac</a>
+          <a class="btn btn-quiet" href="https://github.com/lzhgus/sebastian">Read the code</a>
+        </div>
+        <p class="dl-meta">Free and open source · macOS 12+ · Apple silicon and Intel · signed and notarized</p>
+      </div>
+      <aside class="card-note" aria-label="What Sebastian did with the Inbox">
+        <p class="from">Your Inbox, sorted out:</p>
+        <ul id="ticks">
+          <li><i class="tick"></i><span>Call the plumber about the leak</span><em class="moved">→ Today</em></li>
+          <li><i class="tick"></i><span>Book the ferry to Bainbridge</span><em class="moved">→ Seattle trip</em></li>
+          <li><i class="tick"></i><span>Renew passport, due Dec 3</span><em class="moved">→ Upcoming</em></li>
+          <li><i class="tick"></i><span>Learn to make sourdough</span><em class="moved">→ Someday</em></li>
+        </ul>
+      </aside>
+    </div>
+    <div class="hero-shot rv">
+      <img class="shot" src="/media/today.webp" width="1600" height="1067" alt="Sebastian's Today list: to-dos with tags, a reminder at 09:30 and deadlines, and This Evening below">
+    </div>
+  </div>
+
+  <section>
+    <div class="wrap split">
+      <div class="body rv">
+        <p class="kicker">At your service</p>
+        <h2>Ask, and it is done.</h2>
+        <p>Press <kbd>⌘J</kbd>, or <kbd>⌘K</kbd> and type a question. Sebastian adds, moves, schedules and completes to-dos for you, and what came of it is in the lists. A conversation is for one errand: close it, and it is over.</p>
+        <div class="asks" aria-label="What to ask">
+          <p>Sort my inbox out.</p>
+          <p>Remind me to book the ferry on Friday.</p>
+          <p>What is due this week?</p>
+        </div>
+      </div>
+      <img class="shot rv" src="/media/butler.webp" width="1600" height="1067" loading="lazy" alt="The Sebastian panel beside Today, offering to sort the Inbox out">
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap split flip">
+      <div class="body rv">
+        <p class="kicker">Your files</p>
+        <h2>Every to-do is a file you can read.</h2>
+        <p>No server and no account. A to-do is a Markdown file named after its title, in <code>~/Sebastian</code> or the folder you choose. Edit it with anything and the app shows the change as it happens.</p>
+        <p>Put the folder where your other computers can reach it:</p>
+        <div class="places"><span>This Mac</span><span>iCloud Drive</span><span>Google Drive</span><span>OneDrive</span><span>Dropbox</span><span>A private GitHub repository</span></div>
+      </div>
+      <div class="file rv">
+        <div class="name">tasks/book-the-ferry-to-bainbridge.md</div>
+<pre><span class="c">---</span>
+<span class="k">status:</span> open
+<span class="k">when:</span> "2026-12-04"
+<span class="k">project:</span> seattle-trip
+<span class="k">reminder:</span> "09:00"
+<span class="c">---</span>
+# Book the ferry to Bainbridge
+
+- [x] check the times
+- [ ] book the 10:40 sailing</pre>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="rv">
+        <p class="kicker">The lists</p>
+        <h2>Today, what is coming, and the rest.</h2>
+      </div>
+      <div class="trio">
+        <figure class="rv"><img class="shot" src="/media/editor.webp" width="1600" height="1067" loading="lazy" alt="A to-do opened in place, with its notes, checklist, day and project"><figcaption><b>Open it where it is</b>Notes, a checklist, tags, a deadline, a reminder, a repeat.</figcaption></figure>
+        <figure class="rv"><img class="shot" src="/media/upcoming.webp" width="1600" height="1067" loading="lazy" alt="Upcoming: the next days, each with its to-dos"><figcaption><b>Upcoming</b>The days ahead. Type <i>fri</i>, <i>next week</i> or <i>下周三</i> for when.</figcaption></figure>
+        <figure class="rv"><img class="shot" src="/media/project.webp" width="1600" height="1067" loading="lazy" alt="A project with Design and Launch headings"><figcaption><b>Projects and areas</b>Headings inside a project, projects inside an area.</figcaption></figure>
+      </div>
+      <div class="keys rv" aria-label="Keyboard shortcuts">
+        <span><kbd>⌘N</kbd>New to-do</span>
+        <span><kbd>⌘T</kbd>Today</span>
+        <span><kbd>⌘.</kbd>Complete</span>
+        <span><kbd>⌘⇧Space</kbd>Ask from anywhere</span>
+        <span><kbd>⌃⌥Space</kbd>Quick Entry</span>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap split">
+      <div class="body rv">
+        <p class="kicker">Your model, your key</p>
+        <h2>Bring the model you already pay for.</h2>
+        <p>Paste a key in Settings and pick a model. The key stays in the macOS keychain, and your to-dos go only to the provider you chose, only when you ask.</p>
+        <div class="models"><span>Anthropic</span><span>OpenAI</span><span>Google</span><span>OpenRouter</span><span>Ollama</span></div>
+      </div>
+      <div class="body rv">
+        <p>Claude Code, Codex and other agents get the same tools from the MCP server, with no key of its own:</p>
+        <div class="cmd"><code>claude mcp add sebastian -- sebastian-mcp -dir ~/Sebastian</code><button class="copy" type="button" data-copy="claude mcp add sebastian -- sebastian-mcp -dir ~/Sebastian" data-done="Copied">Copy</button></div>
+        <p class="fine">Install it with <code>go install ./cmd/sebastian-mcp</code> from the repository.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="install" id="download">
+    <div class="wrap">
+      <h2>Take Sebastian on. It costs nothing.</h2>
+      <p class="lede">MIT licensed. One app for Apple silicon and Intel Macs, signed and notarized by Apple, and it updates itself.</p>
+      <div class="row">
+        <a class="btn btn-main" href="/download/latest"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></svg>Download for Mac</a>
+        <a href="https://github.com/lzhgus/sebastian">Source on GitHub</a>
+      </div>
+      <p class="dl-meta">macOS 12 or newer</p>
+      <div class="steps">
+        <div><h3>1. Open the DMG</h3><p>Drag Sebastian to Applications and open it.</p></div>
+        <div><h3>2. Choose the folder</h3><p>This Mac, a cloud drive, or a private GitHub repository. Settings can change it later.</p></div>
+        <div><h3>3. Or use the terminal</h3><p>Installs the latest version, its signature checked:</p>
+          <div class="cmd"><code>curl -fsSL https://sebastian.lzhgus.com/download/install.sh | sh</code><button class="copy" type="button" data-copy="curl -fsSL https://sebastian.lzhgus.com/download/install.sh | sh" data-done="Copied">Copy</button></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span class="grow">© 2026 lzhgus · MIT License</span>
+    <a href="https://github.com/lzhgus/sebastian/issues">Report an issue</a>
+    <a href="https://www.awesomemacapp.com">More Mac apps</a>
+    <span>Built with <a href="https://github.com/egoist/mygo">MyGo</a></span>
+  </div>
+</footer>
+<script src="/site.js" defer></script>
+</body>
+</html>

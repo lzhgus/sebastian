@@ -9,6 +9,7 @@ import (
 	"log"
 
 	"github.com/egoist/mygo"
+	"github.com/egoist/mygo/plugins/updater"
 )
 
 // name is the app's, which decides where its settings and its key are kept.
@@ -32,10 +33,24 @@ func main() {
 		log.Fatal(err)
 	}
 	mygo.Bind(butler)
+	// A newer version, from sebastian.lzhgus.com: checked a day apart, and
+	// from the menu. Builds that cannot update, as in development, never check.
+	mygo.Use(updater.Plugin)
 
 	app.WhenReady(func() {
 		app.SetMenu(mygo.NewMenu([]*mygo.MenuItem{
-			{Role: mygo.RoleAppMenu},
+			{Label: "Sebastian", Submenu: []*mygo.MenuItem{
+				{Role: mygo.RoleAbout},
+				updater.MenuItem(),
+				mygo.Separator(),
+				{Role: mygo.RoleServices},
+				mygo.Separator(),
+				{Role: mygo.RoleHide},
+				{Role: mygo.RoleHideOthers},
+				{Role: mygo.RoleUnhide},
+				mygo.Separator(),
+				{Role: mygo.RoleQuit},
+			}},
 			{Label: "File", Submenu: []*mygo.MenuItem{
 				{Label: "New Window", Accelerator: "Alt+CmdOrCtrl+N", Click: func(*mygo.MenuItem, *mygo.Window) { open() }},
 				{Label: "Quick Entry", Accelerator: "Ctrl+Alt+Space", Click: func(*mygo.MenuItem, *mygo.Window) { quickEntry() }},

@@ -8,6 +8,13 @@ them when you ask, which is how the Inbox gets sorted out.
 There is no server and no account. Written in Go with
 [MyGo](https://github.com/egoist/mygo).
 
+**[Download for Mac](https://sebastian.lzhgus.com/download/latest)**, macOS 12
+or newer, Apple silicon and Intel, or from the terminal:
+
+```sh
+curl -fsSL https://sebastian.lzhgus.com/download/install.sh | sh
+```
+
 ## Run it
 
 With Go 1.27.4+ and [Bun](https://bun.sh):
@@ -124,6 +131,16 @@ Other agents get the same five tools (`list`, `get`, `add`, `update`,
 go install ./cmd/sebastian-mcp
 claude mcp add sebastian -- sebastian-mcp -dir ~/Sebastian
 ```
+
+## Releasing
+
+Bump `version` in `mygo.config.ts`, then `scripts/release.sh`: it builds the
+universal app, signs it with the Developer ID, has Apple notarize it, and
+uploads the DMG and the update to the R2 bucket behind
+[sebastian.lzhgus.com](https://sebastian.lzhgus.com) (`site/`, `functions/`,
+`wrangler.toml`), the manifest last. Installed apps find it within a day, or
+at once from Sebastian › Check for Updates…. Deploy the site with
+`npx wrangler pages deploy`.
 
 ## License
 

@@ -1,0 +1,10 @@
+# Cloudflare Pages project "sebastian": the static site in site/, functions in functions/.
+# Bindings here replace any set in the dashboard.
+name = "sebastian"
+pages_build_output_dir = "site"
+compatibility_date = "2026-11-01"
+
+# The DMGs and updates (functions/download/[file].js), uploaded by scripts/release.sh
+[[r2_buckets]]
+binding = "DOWNLOADS"
+bucket_name = "sebastian-downloads"

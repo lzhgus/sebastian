@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sebastian：带管家的 Mac 待办清单</title>
+<meta name="description" content="Sebastian 是一款带管家的 Mac 待办清单：收件箱、今天、即将到来、项目和领域，都是你文件夹里的 Markdown 文件，由你选的 AI 模型帮你整理。免费、开源。">
+<meta name="theme-color" content="#f8f3ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1e1714" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://sebastian.lzhgus.com/zh/">
+<link rel="alternate" hreflang="en" href="https://sebastian.lzhgus.com/">
+<link rel="alternate" hreflang="zh-CN" href="https://sebastian.lzhgus.com/zh/">
+<link rel="alternate" hreflang="x-default" href="https://sebastian.lzhgus.com/">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Sebastian">
+<meta property="og:title" content="Sebastian：带管家的待办清单">
+<meta property="og:description" content="待办是你文件夹里的 Markdown 文件，由你选的模型打理得井井有条。免费、开源，适用于 Mac。">
+<meta property="og:url" content="https://sebastian.lzhgus.com/zh/">
+<meta property="og:image" content="https://sebastian.lzhgus.com/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://sebastian.lzhgus.com/og.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Young+Serif&display=swap">
+<link rel="stylesheet" href="/styles.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Sebastian","applicationCategory":"ProductivityApplication","operatingSystem":"macOS 12+","downloadUrl":"https://sebastian.lzhgus.com/download/latest","license":"https://opensource.org/licenses/MIT","url":"https://sebastian.lzhgus.com/zh/","inLanguage":"zh-CN","codeRepository":"https://github.com/lzhgus/sebastian","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/zh/"><img src="/logo-192.png" width="34" height="34" alt=""> Sebastian</a>
+    <a class="plain" href="/" hreflang="en" lang="en">EN</a>
+    <a class="plain gh" href="https://github.com/lzhgus/sebastian"><svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38v-1.49c-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg><span>GitHub</span></a>
+  </div>
+</header>
+
+<main id="main">
+  <div class="hero wrap">
+    <div class="hero-grid">
+      <div>
+        <h1>待办清单，<br>配一位<em>管家</em>。</h1>
+        <p class="lede">收件箱、今天、即将到来、项目和领域，都以 Markdown 文件存在你自己的文件夹里。管家 Sebastian 由你选的模型担任，你一开口，它就读这些文件，替你整理妥当。</p>
+        <div class="cta">
+          <a class="btn btn-main" href="/download/latest"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></svg>下载 Mac 版</a>
+          <a class="btn btn-quiet" href="https://github.com/lzhgus/sebastian">查看源码</a>
+        </div>
+        <p class="dl-meta">免费开源 · macOS 12+ · Apple 芯片与 Intel 通用 · 已签名并经 Apple 公证</p>
+      </div>
+      <aside class="card-note" aria-label="Sebastian 整理收件箱的结果">
+        <p class="from">收件箱已整理：</p>
+        <ul id="ticks">
+          <li><i class="tick"></i><span>打电话叫水管工修漏水</span><em class="moved">→ 今天</em></li>
+          <li><i class="tick"></i><span>订去班布里奇岛的渡轮</span><em class="moved">→ 西雅图之行</em></li>
+          <li><i class="tick"></i><span>续签护照，12 月 3 日截止</span><em class="moved">→ 即将到来</em></li>
+          <li><i class="tick"></i><span>学做酸面包</span><em class="moved">→ 某天</em></li>
+        </ul>
+      </aside>
+    </div>
+    <div class="hero-shot rv">
+      <img class="shot" src="/media/today.webp" width="1600" height="1067" alt="Sebastian 的“今天”列表：带标签、09:30 提醒和截止日期的待办，下面是“今晚”">
+    </div>
+  </div>
+
+  <section>
+    <div class="wrap split">
+      <div class="body rv">
+        <p class="kicker">随时听候吩咐</p>
+        <h2>吩咐一声，就办妥了。</h2>
+        <p>按 <kbd>⌘J</kbd>，或按 <kbd>⌘K</kbd> 直接输入问题。Sebastian 会替你添加、移动、安排和完成待办，结果就落在各个列表里。一次对话只办一件事：关掉，就结束了。</p>
+        <div class="asks" aria-label="可以这样问">
+          <p>帮我把收件箱整理一下。</p>
+          <p>周五提醒我订渡轮。</p>
+          <p>这周有什么要截止的？</p>
+        </div>
+      </div>
+      <img class="shot rv" src="/media/butler.webp" width="1600" height="1067" loading="lazy" alt="“今天”旁边的 Sebastian 面板，提议整理收件箱">
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap split flip">
+      <div class="body rv">
+        <p class="kicker">文件归你</p>
+        <h2>每条待办，都是一个你能打开的文件。</h2>
+        <p>没有服务器，也不用注册账号。一条待办就是一个以标题命名的 Markdown 文件，放在 <code>~/Sebastian</code> 或你选的文件夹里。用什么编辑器改都行，应用会立刻显示变化。</p>
+        <p>把文件夹放在其他电脑也能访问的地方：</p>
+        <div class="places"><span>这台 Mac</span><span>iCloud 云盘</span><span>Google Drive</span><span>OneDrive</span><span>Dropbox</span><span>私有 GitHub 仓库</span></div>
+      </div>
+      <div class="file rv">
+        <div class="name">tasks/book-the-ferry-to-bainbridge.md</div>
+<pre><span class="c">---</span>
+<span class="k">status:</span> open
+<span class="k">when:</span> "2026-12-04"
+<span class="k">project:</span> seattle-trip
+<span class="k">reminder:</span> "09:00"
+<span class="c">---</span>
+# Book the ferry to Bainbridge
+
+- [x] check the times
+- [ ] book the 10:40 sailing</pre>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="rv">
+        <p class="kicker">列表</p>
+        <h2>今天的、接下来的，还有其他的。</h2>
+      </div>
+      <div class="trio">
+        <figure class="rv"><img class="shot" src="/media/editor.webp" width="1600" height="1067" loading="lazy" alt="在原位展开的待办，带备注、清单、日期和项目"><figcaption><b>就地展开</b>备注、清单、标签、截止日期、提醒、重复。</figcaption></figure>
+        <figure class="rv"><img class="shot" src="/media/upcoming.webp" width="1600" height="1067" loading="lazy" alt="即将到来：接下来每一天的待办"><figcaption><b>即将到来</b>接下来的日子。日期直接输入 <i>明天</i>、<i>下周三</i>、<i>3天后</i> 就行。</figcaption></figure>
+        <figure class="rv"><img class="shot" src="/media/project.webp" width="1600" height="1067" loading="lazy" alt="带 Design 和 Launch 两个小标题的项目"><figcaption><b>项目和领域</b>项目里分小标题，领域里放项目。</figcaption></figure>
+      </div>
+      <div class="keys rv" aria-label="快捷键">
+        <span><kbd>⌘N</kbd>新待办</span>
+        <span><kbd>⌘T</kbd>放到今天</span>
+        <span><kbd>⌘.</kbd>完成</span>
+        <span><kbd>⌘⇧Space</kbd>随处呼叫</span>
+        <span><kbd>⌃⌥Space</kbd>快速记录</span>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap split">
+      <div class="body rv">
+        <p class="kicker">你的模型，你的 key</p>
+        <h2>用你已经在付费的模型。</h2>
+        <p>在设置里粘贴 API key，再选一个模型。key 存在 macOS 钥匙串里；只有你开口时，待办才会发给你选的那家服务商，不会去别处。</p>
+        <div class="models"><span>Anthropic</span><span>OpenAI</span><span>Google</span><span>OpenRouter</span><span>Ollama</span></div>
+      </div>
+      <div class="body rv">
+        <p>Claude Code、Codex 等 agent 通过 MCP 服务器也能用同样的工具，不需要单独的 key：</p>
+        <div class="cmd"><code>claude mcp add sebastian -- sebastian-mcp -dir ~/Sebastian</code><button class="copy" type="button" data-copy="claude mcp add sebastian -- sebastian-mcp -dir ~/Sebastian" data-done="已复制">复制</button></div>
+        <p class="fine">在仓库里运行 <code>go install ./cmd/sebastian-mcp</code> 安装。</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="install" id="download">
+    <div class="wrap">
+      <h2>请 Sebastian 来当管家，分文不取。</h2>
+      <p class="lede">MIT 协议。一个应用同时支持 Apple 芯片和 Intel 芯片的 Mac，已签名并经 Apple 公证，还会自动更新。</p>
+      <div class="row">
+        <a class="btn btn-main" href="/download/latest"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></svg>下载 Mac 版</a>
+        <a href="https://github.com/lzhgus/sebastian">GitHub 上的源码</a>
+      </div>
+      <p class="dl-meta">需要 macOS 12 或更新版本</p>
+      <div class="steps">
+        <div><h3>1. 打开 DMG</h3><p>把 Sebastian 拖进“应用程序”，然后打开。</p></div>
+        <div><h3>2. 选好文件夹</h3><p>这台 Mac、云盘或私有 GitHub 仓库都行，之后可以在设置里改。</p></div>
+        <div><h3>3. 或者用终端</h3><p>安装最新版本，并校验签名：</p>
+          <div class="cmd"><code>curl -fsSL https://sebastian.lzhgus.com/download/install.sh | sh</code><button class="copy" type="button" data-copy="curl -fsSL https://sebastian.lzhgus.com/download/install.sh | sh" data-done="已复制">复制</button></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span class="grow">© 2026 lzhgus · MIT 许可证</span>
+    <a href="https://github.com/lzhgus/sebastian/issues">反馈问题</a>
+    <a href="https://www.awesomemacapp.com">更多 Mac 应用</a>
+    <span>基于 <a href="https://github.com/egoist/mygo">MyGo</a> 构建</span>
+  </div>
+</footer>
+<script src="/site.js" defer></script>
+</body>
+</html>
