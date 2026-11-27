@@ -17,6 +17,7 @@ bun install
 bun run dev      # the app, reloading as the code changes
 bun run build    # Sebastian.app and a disk image, in build/
 go test ./...
+sh e2e/run.sh    # the app itself, driven through every feature, in a home of its own
 ```
 
 | Keys | |
