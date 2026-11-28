@@ -104,6 +104,12 @@
             <button type="button" id="choose-dir">Choose…</button>
           </div>
           <p class="hint">Or any folder: one Markdown file a to-do. The to-dos are copied into a folder that has none yet, and left where they were.</p>
+          <label>Google Drive</label>
+          <p id="drive-status" class="hint"></p>
+          <div class="pair start">
+            <button type="button" id="drive-connect">Connect Google Drive</button>
+          </div>
+          <div id="github-section">
           <label>GitHub</label>
           <p id="github-status" class="hint"></p>
           <div id="github-connect">
@@ -116,7 +122,8 @@
               <button type="button" id="github-use">Connect</button>
             </div>
           </div>
-          <label class="check-line"><input type="checkbox" id="auto-sync" /> Commit and sync with git as things change</label>
+          </div>
+          <label class="check-line"><input type="checkbox" id="auto-sync" /> Sync as things change</label>
           <label class="check-line"><input type="checkbox" id="show-calendar" /> Show the calendar's events in Today and Upcoming</label>
           <div class="pair start">
             <button type="button" id="sync-now">Sync now</button>
@@ -166,6 +173,13 @@
       <h2 id="welcome-title">Where should your to-dos live?</h2>
       <p class="hint">They are Markdown files in a folder of yours. Put the folder where your other devices can reach it, and they get the to-dos too. Settings can change this later.</p>
       <div id="welcome-places" class="places"></div>
+      <div class="place drive">
+        <b>Synced with Google Drive</b>
+        <span class="hint">Kept on this device and synced by Sebastian with a Sebastian folder in your Drive, on your computers and phones. You sign in to Google in the browser.</span>
+        <div class="pair">
+          <button type="button" id="welcome-drive" class="primary">Connect Google Drive</button>
+        </div>
+      </div>
       <div class="place github">
         <b>A private GitHub repository</b>
         <span class="hint">Kept on this computer and synced with git, on every computer you sign in to GitHub on. Made with the GitHub CLI.</span>

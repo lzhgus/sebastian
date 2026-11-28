@@ -6,6 +6,8 @@ export default defineConfig({
   // localStorage by it, whatever HOME is, so the tests never share the app's.
   identifier: process.env.SEBASTIAN_E2E ? "com.lzhgus.sebastian.e2e" : "com.lzhgus.sebastian",
   publisher: "lzhgus", // Settings > Apps on Windows
+  // sebastian://auth ends a phone's sign-in to Google Drive (driveapi.go).
+  urlSchemes: ["sebastian"],
   version: "0.1.1",
   // `mygo dev` runs devCommand and loads devUrl; `mygo build` runs
   // buildCommand and embeds frontendDist into the app.

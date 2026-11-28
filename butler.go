@@ -33,7 +33,7 @@ var (
 	ChatDelta = mygo.NewEvent[string]("chat:delta")
 	// ChatTool is a tool call the model made, as "name arguments".
 	ChatTool = mygo.NewEvent[string]("chat:tool")
-	// SyncStatus is how the last sync with git went.
+	// SyncStatus is how the last sync went.
 	SyncStatus = mygo.NewEvent[string]("sync:status")
 	// Reveal asks the page to show the to-do with this ID, as when its
 	// reminder is clicked.
@@ -49,6 +49,8 @@ type Settings struct {
 	Model    string `json:"model"`
 	BaseURL  string `json:"baseURL"`
 	AutoSync bool   `json:"autoSync"`
+	// Drive is whether the folder syncs with Google Drive, rather than git.
+	Drive bool `json:"drive"`
 
 	// APIKey only comes from the page, to be saved in the system's keychain:
 	// empty leaves the saved one. HasKey tells the page there is one.
@@ -107,6 +109,7 @@ type Butler struct {
 	stop context.CancelFunc // ends the watch of the folder
 
 	syncing  sync.Mutex
+	drive    *driveAPI // made at the first sync with Google Drive
 	journal  journal
 	calendar calendar.Store // made at the first call of Events, as it asks for access
 }
@@ -118,7 +121,7 @@ func newButler() (*Butler, error) {
 	}
 	b := &Butler{
 		file: filepath.Join(dir, "settings.json"),
-		cfg:  Settings{Dir: core.DefaultDir(), Provider: "anthropic", Model: chat.DefaultModel("anthropic")},
+		cfg:  Settings{Dir: defaultDir(dir), Provider: "anthropic", Model: chat.DefaultModel("anthropic")},
 	}
 	data, err := os.ReadFile(b.file)
 	if err == nil {
@@ -536,17 +539,78 @@ func (b *Butler) ChooseFolder(ctx context.Context) (string, error) {
 	return paths[0], nil
 }
 
-// Sync commits the folder's changes and exchanges them with its git remote.
+// Sync exchanges the folder's changes with Google Drive, or else commits
+// them and exchanges them with its git remote.
 func (b *Butler) Sync() (string, error) {
 	b.syncing.Lock()
 	defer b.syncing.Unlock()
-	return gitSync(b.settings().Dir)
+	cfg := b.settings()
+	if !cfg.Drive {
+		return gitSync(cfg.Dir)
+	}
+	if b.drive == nil {
+		d, err := newDriveAPI()
+		if err != nil {
+			return "", err
+		}
+		b.drive = d
+	}
+	ctx, cancel := context.WithTimeout(context.Background(), 5*time.Minute)
+	defer cancel()
+	return driveSync(ctx, cfg.Dir, b.drive)
+}
+
+// ConnectDrive has the user sign in to Google and makes the folder sync with
+// a Sebastian folder in their Drive, which their other devices connect to as
+// well. It syncs at once, turns on syncing as things change, and returns how
+// the sync went.
+func (b *Butler) ConnectDrive(ctx context.Context) (string, error) {
+	cfg := b.settings()
+	for _, p := range b.Places() {
+		// Sebastian in a cloud drive's folder: that drive's app syncs it already.
+		if p.ID != "mac" && strings.HasPrefix(cfg.Dir, filepath.Dir(p.Dir)+string(filepath.Separator)) {
+			return "", fmt.Errorf("the folder is in %s, which syncs it already: keep the to-dos on this device (Settings › To-dos), then connect Google Drive", p.Label)
+		}
+	}
+	if err := signInToDrive(ctx); err != nil {
+		return "", err
+	}
+	b.syncing.Lock()
+	b.drive = nil // the new sign-in's
+	b.syncing.Unlock()
+	cfg.Drive, cfg.AutoSync = true, true
+	b.mu.Lock()
+	b.cfg.Drive = true // for the sync, before the settings are saved
+	b.mu.Unlock()
+	msg, err := b.Sync()
+	if err != nil {
+		b.mu.Lock()
+		b.cfg.Drive = false // not connected after all
+		b.mu.Unlock()
+		return "", err
+	}
+	return msg, b.SaveSettings(cfg)
+}
+
+// DisconnectDrive stops the sync with Google Drive and forgets the sign-in.
+// The files stay, here and in the Drive.
+func (b *Butler) DisconnectDrive() error {
+	if err := mygo.Secrets.Delete(driveSecret); err != nil {
+		log.Println("forgetting Google Drive's sign-in:", err)
+	}
+	b.syncing.Lock()
+	b.drive = nil
+	b.syncing.Unlock()
+	cfg := b.settings()
+	cfg.Drive, cfg.AutoSync = false, false
+	return b.SaveSettings(cfg)
 }
 
 // watch tells the pages when the folder changes, whoever changes it: the
 // app, the MCP server, an editor, git or a cloud drive. With AutoSync it
-// also syncs with git: at the start, once changes have been quiet for a
-// while, and now and then for what other devices sent.
+// also syncs, with Google Drive or git: at the start, once changes have been
+// quiet for a while, on coming back to the app, and every two minutes for what
+// other devices sent.
 func (b *Butler) watch() {
 	b.mu.Lock()
 	if b.stop != nil {
@@ -596,7 +660,8 @@ func (b *Butler) watch() {
 		SyncStatus.Broadcast(msg)
 	}
 	sync()
-	now := time.NewTicker(10 * time.Minute)
+	last := time.Now()
+	now := time.NewTicker(2 * time.Minute)
 	defer now.Stop()
 	var quiet <-chan time.Time
 	for {
@@ -608,9 +673,28 @@ func (b *Butler) watch() {
 		case <-quiet:
 			quiet = nil
 			sync()
+			last = time.Now()
 		case <-now.C:
 			sync()
+			last = time.Now()
+		case <-active:
+			// Not again for each switch between windows.
+			if time.Since(last) > 30*time.Second {
+				sync()
+				last = time.Now()
+			}
 		}
+	}
+}
+
+// active hears of the app coming to the front: on a phone, back from the
+// background, where it was frozen.
+var active = make(chan struct{}, 1)
+
+func becameActive() {
+	select {
+	case active <- struct{}{}:
+	default:
 	}
 }
 

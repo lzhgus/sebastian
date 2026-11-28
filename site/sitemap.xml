@@ -10,4 +10,7 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://sebastian.lzhgus.com/"/>
     <xhtml:link rel="alternate" hreflang="zh-CN" href="https://sebastian.lzhgus.com/zh/"/>
   </url>
+  <url>
+    <loc>https://sebastian.lzhgus.com/privacy/</loc>
+  </url>
 </urlset>

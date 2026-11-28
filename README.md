@@ -115,16 +115,24 @@ left where they were):
 - **This Mac** (This PC on Windows): `~/Sebastian`.
 - **iCloud Drive, Google Drive, OneDrive or Dropbox**, those installed: a
   `Sebastian` folder in the drive, which the drive's app syncs.
+- **Synced with Google Drive**, on computers and phones alike: you sign in to
+  Google in the browser, and the app itself syncs the folder with a
+  `Sebastian` folder at the top of your Drive, as things change, on coming
+  back to the app and every two minutes. It sees only the files it made
+  there, so it doesn't share them with the Google Drive app's folder. A
+  to-do two devices changed keeps both: the other's version is beside it, as
+  `x-conflict.md`.
 - **A private GitHub repository**: the folder becomes a git repository, and
   the [GitHub CLI](https://cli.github.com) you are signed in to (`gh auth
   login`) makes the repository; or give the address of one you made. The app
   then commits, pulls with a rebase and pushes, with the git on the computer,
-  as things change and every ten minutes. Two computers that changed the same
-  to-do stop the sync, with both changes kept, for `git pull` in the folder to
-  settle.
+  as things change, on coming back to the app and every two minutes. Two
+  computers that changed the same to-do stop the sync, with both changes
+  kept, for `git pull` in the folder to settle.
 
 Pick one way to sync: a git repository in a cloud drive gets its `.git`
-folder synced twice over, which can break it.
+folder synced twice over, which can break it. On phones the to-dos are in
+the app's own storage, synced with Google Drive.
 
 ## Sebastian
 
@@ -154,6 +162,22 @@ the updates to the R2 bucket behind
 `wrangler.toml`), the manifest last. Installed apps find it within a day, or
 at once from Sebastian › Check for Updates…. Deploy the site with
 `npx wrangler pages deploy`.
+
+Google Drive's sign-in needs the app's OAuth clients at Google, with the
+`drive.file` scope: a desktop app's for computers, which come back to
+127.0.0.1, and a web app's for phones, which come back to
+`https://sebastian.lzhgus.com/auth/` (`site/auth/`) and from there to the app
+as a `sebastian://auth` link. `drive_key.go` sets them, and the repository
+leaves it out:
+
+```go
+package main
+
+func init() {
+	driveClientID, driveClientSecret = "….apps.googleusercontent.com", "…"
+	driveWebClientID, driveWebClientSecret = "….apps.googleusercontent.com", "…"
+}
+```
 
 ## License
 

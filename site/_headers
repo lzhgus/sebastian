@@ -9,3 +9,7 @@
 
 /*.png
   Cache-Control: public, max-age=86400
+
+/auth/*
+  Referrer-Policy: no-referrer
+  Cache-Control: no-store

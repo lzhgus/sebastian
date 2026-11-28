@@ -47,6 +47,8 @@ export interface Settings {
   model: string;
   baseURL: string;
   autoSync: boolean;
+  /** Drive is whether the folder syncs with Google Drive, rather than git. */
+  drive: boolean;
   /**
    * APIKey only comes from the page, to be saved in the system's keychain:
    * empty leaves the saved one. HasKey tells the page there is one.
@@ -106,6 +108,13 @@ export const Butler = {
   /** ChooseFolder asks for a folder and returns it, or "" when none is chosen. */
   chooseFolder: bind<[], string>("Butler.ChooseFolder", () => []),
   /**
+   * ConnectDrive has the user sign in to Google and makes the folder sync with
+   * a Sebastian folder in their Drive, which their other devices connect to as
+   * well. It syncs at once, turns on syncing as things change, and returns how
+   * the sync went.
+   */
+  connectDrive: bind<[], string>("Butler.ConnectDrive", () => []),
+  /**
    * ConnectGitHub makes the folder sync with a git repository: the one at url,
    * or else a new private one on GitHub named name. It syncs at once, turns on
    * syncing as things change, and returns how the sync went.
@@ -116,6 +125,11 @@ export const Butler = {
    * are the to-dos, and returns the project's ID.
    */
   convertToProject: bind<[string], string>("Butler.ConvertToProject", (id: string) => [id]),
+  /**
+   * DisconnectDrive stops the sync with Google Drive and forgets the sign-in.
+   * The files stay, here and in the Drive.
+   */
+  disconnectDrive: bind<[], void>("Butler.DisconnectDrive", () => []),
   /**
    * Done closes the window that calls it, as Quick Entry does once it has
    * added its to-do.
@@ -164,7 +178,10 @@ export const Butler = {
   setStatus: bind<[string, string[], string], void>("Butler.SetStatus", (kind: string, ids: string[], status: string) => [kind, ids, status]),
   /** Settings returns the settings, without the key. */
   settings: bind<[], Settings>("Butler.Settings", () => []),
-  /** Sync commits the folder's changes and exchanges them with its git remote. */
+  /**
+   * Sync exchanges the folder's changes with Google Drive, or else commits
+   * them and exchanges them with its git remote.
+   */
   sync: bind<[], string>("Butler.Sync", () => []),
   /**
    * Undo undoes the last change made in the app, or with redo redoes the last
@@ -185,7 +202,7 @@ export const events = {
   chatDelta: event<string>("chat:delta"),
   /** ChatTool is a tool call the model made, as "name arguments". */
   chatTool: event<string>("chat:tool"),
-  /** SyncStatus is how the last sync with git went. */
+  /** SyncStatus is how the last sync went. */
   syncStatus: event<string>("sync:status"),
   /**
    * Reveal asks the page to show the to-do with this ID, as when its

@@ -10,6 +10,7 @@ const $ = <T extends HTMLElement = HTMLElement>(selector: string) => document.qu
 // The keys are written as a Mac's, ⌘⇧T; elsewhere they are spelled out, as
 // Ctrl+Shift+T, the page's own (kbd and titles) once at the start.
 const mac = navigator.userAgent.includes("Mac");
+const phone = /Android|iPhone|iPad/.test(navigator.userAgent); // no git, no keys to show
 const MODS: Record<string, string> = { "⌘": "Ctrl+", "⌃": "Ctrl+", "⌥": "Alt+", "⇧": "Shift+", "⌫": "Backspace", "↵": "Enter" };
 const keyLabel = (s: string) => (mac ? s : s.replace(/[⌘⌃⌥⇧⌫↵]/g, (c) => MODS[c]!));
 if (!mac) {
@@ -1452,12 +1453,13 @@ const chosenSettings = (): Settings => ({
   mcp: "",
   firstRun: false,
   remote: "",
+  drive: settings?.drive ?? false,
 });
 
 const PLACES: Record<string, string> = {
-  mac: mac ? "On this Mac alone, in ~/Sebastian." : "On this PC alone, in Sebastian in your user folder.",
+  mac: mac ? "On this Mac alone, in ~/Sebastian." : phone ? "On this phone alone, in the app's own storage." : "On this PC alone, in Sebastian in your user folder.",
   icloud: mac ? "On your Macs signed in to iCloud." : "On your Macs and PCs signed in to iCloud.",
-  google: "Wherever you use Google Drive.",
+  google: "In the Google Drive app's folder, on the computers that have the app.",
   onedrive: "Wherever you use OneDrive.",
   dropbox: "Wherever you use Dropbox.",
 };
@@ -1487,6 +1489,35 @@ async function connectGitHub(name: string, url: string, status: HTMLElement) {
     return false;
   }
 }
+
+// drive shows whether the folder syncs with Google Drive, and the button
+// that connects it or stops it.
+function drive(s: Settings) {
+  field("drive-status").textContent = s.drive
+    ? "Synced with the Sebastian folder of your Google Drive, as on your other devices connected to it."
+    : "Sebastian syncs the folder with a Sebastian folder in your Google Drive, on your computers and phones. Sign in to Google to connect.";
+  field("drive-connect").textContent = s.drive ? "Disconnect" : "Connect Google Drive";
+}
+field("drive-connect").addEventListener("click", async () => {
+  const status = field("drive-status");
+  try {
+    if (settings?.drive) {
+      await Butler.disconnectDrive();
+      settings = await Butler.settings();
+      drive(settings);
+    } else {
+      await Butler.saveSettings(chosenSettings()); // the folder shown is the one to sync
+      status.textContent = "Signing in to Google in the browser…";
+      const said = await Butler.connectDrive();
+      settings = await Butler.settings();
+      drive(settings);
+      status.textContent = said;
+    }
+    field("auto-sync").checked = settings.autoSync;
+  } catch (err) {
+    status.textContent = message(err);
+  }
+});
 
 function github(s: Settings) {
   field("github-status").textContent = s.remote ? `Synced with ${s.remote}` : "The folder syncs with no repository. Make it a private one on GitHub, to have the to-dos on any computer with git.";
@@ -1530,6 +1561,17 @@ async function welcome() {
   };
   const done = () => (dialog.close(), refresh(true));
   await placeButtons($("#welcome-places"), "", async (dir) => (await keep(dir)) && done());
+  $("#welcome .place.github").hidden = phone; // phones have no git
+  $("#welcome-drive").onclick = async () => {
+    if (!(await keep(s.dir))) return;
+    status.textContent = "Signing in to Google in the browser…";
+    try {
+      status.textContent = await Butler.connectDrive();
+      done();
+    } catch (err) {
+      status.textContent = message(err);
+    }
+  };
   $("#welcome-github").onclick = async () => (await keep(s.dir)) && (await connectGitHub($<HTMLInputElement>("#welcome-github-name").value, "", status)) && done();
   dialog.addEventListener("cancel", (e) => {
     e.preventDefault();
@@ -1544,7 +1586,9 @@ async function openSettings() {
   const s = (settings = await Butler.settings());
   field("dir").value = s.dir;
   placeButtons($("#settings-places"), s.dir, pickFolder);
+  drive(s);
   github(s);
+  field("github-section").hidden = phone;
   field("auto-sync").checked = s.autoSync;
   field("show-calendar").checked = !!localStorage.getItem("calendar");
   field("show-calendar").parentElement!.hidden = !mac; // the calendar module is macOS's (calendar/)

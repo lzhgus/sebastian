@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Back to Sebastian</title>
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<!-- Google sends a phone's browser here after its sign-in, with the answer in
+     the query; this page hands it to the app as a sebastian://auth link
+     (driveapi.go). The code is worth nothing without the app's verifier. -->
+<main class="wrap hero">
+  <a class="brand" href="/"><img src="/logo-192.png" width="34" height="34" alt=""> Sebastian</a>
+  <h1 style="margin-top:72px;font-size:clamp(36px,6vw,56px)" id="say">Going back to Sebastian…</h1>
+  <p class="lede" style="margin-top:20px" id="more">If it doesn't open, tap the button. 如果没有自动打开，请点下面的按钮。</p>
+  <p class="cta"><a class="btn btn-main" id="back" href="sebastian://auth">Open Sebastian</a></p>
+</main>
+<script>
+  (function () {
+    var q = location.search;
+    var link = 'sebastian://auth' + q;
+    // Chrome on Android opens apps by intent links; they say so when the app isn't there.
+    if (/Android/.test(navigator.userAgent)) link = 'intent://auth' + q + '#Intent;scheme=sebastian;package=com.lzhgus.sebastian;end';
+    document.getElementById('back').href = link;
+    if (/[?&]error=/.test(q)) {
+      document.getElementById('say').textContent = 'Google Drive wasn’t connected.';
+      document.getElementById('more').textContent = 'Go back to Sebastian to try again. 回到 Sebastian 再试一次。';
+    }
+    location.href = link;
+  })();
+</script>
+</body>
+</html>

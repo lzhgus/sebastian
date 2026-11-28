@@ -14,6 +14,7 @@
 #     signed with it, so keep a copy in the password manager
 #   - NSIS for the Windows installers (brew install makensis)
 #   - wrangler logged in to Cloudflare (`npx wrangler login`)
+#   - drive_key.go, Google's OAuth client for Google Drive (README, Releasing)
 # The Windows installers are unsigned (no windows.certificate in mygo.config.ts), so
 # SmartScreen warns before the first run.
 # The update manifest goes up last: installed apps see the new version only once
@@ -27,6 +28,7 @@ BUCKET=sebastian-downloads
 WRANGLER="${WRANGLER:-npx --yes wrangler@4}"
 
 [ -f "$KEY" ] || { echo "no update key at $KEY" >&2; exit 1; }
+[ -f drive_key.go ] || { echo "no drive_key.go: the release couldn't connect to Google Drive" >&2; exit 1; }
 export MACOS_SIGNING_IDENTITY="${MACOS_SIGNING_IDENTITY:-Developer ID Application: Zhihao Li (T247WTJV77)}"
 export NOTARY_PROFILE="${NOTARY_PROFILE:-AGENT_KANBAN_NOTARY}"
 MYGO_UPDATER_PRIVATE_KEY="$(cat "$KEY")"

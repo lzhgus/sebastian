@@ -10,6 +10,7 @@ import (
 	"slices"
 	"strings"
 
+	"github.com/egoist/mygo"
 	"github.com/lzhgus/sebastian/core"
 )
 
@@ -21,9 +22,25 @@ type Place struct {
 	Dir   string `json:"dir"`
 }
 
+// phone is whether the app runs on a phone, where it reads only its own files.
+const phone = runtime.GOOS == "android" || runtime.GOOS == "ios"
+
+// defaultDir is the folder used until another is chosen: ~/Sebastian, and on
+// a phone, whose home the app cannot write, Sebastian in the app's data.
+func defaultDir(data string) string {
+	if phone {
+		return filepath.Join(data, "Sebastian")
+	}
+	return core.DefaultDir()
+}
+
 // Places returns where the to-dos can be kept on this computer.
 func (b *Butler) Places() []Place {
 	home, _ := os.UserHomeDir()
+	if phone {
+		data, _ := mygo.App.Path(mygo.PathUserData)
+		return []Place{{"mac", "This phone", defaultDir(data)}}
+	}
 	if runtime.GOOS == "windows" {
 		var roots []string // Google Drive's drive, G: unless the user chose another letter
 		for c := 'D'; c <= 'Z'; c++ {

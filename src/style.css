@@ -1648,7 +1648,8 @@ body.quick main {
   box-shadow: 0 0 0 2px var(--accent);
 }
 
-.place.github {
+.place.github,
+.place.drive {
   margin-top: 8px;
   background: var(--control);
 }
@@ -1791,4 +1792,9 @@ svg .tone {
     opacity: 0;
     transform: translateY(3px);
   }
+}
+
+/* Phones: no keys to press. */
+@media (hover: none) and (pointer: coarse) {
+  kbd { display: none; }
 }

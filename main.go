@@ -33,6 +33,9 @@ func main() {
 		log.Fatal(err)
 	}
 	mygo.Bind(butler)
+	// sebastian://auth ends a phone's sign-in to Google Drive (driveapi.go).
+	app.OnOpenURL(openURL)
+	app.OnDidBecomeActive(becameActive)
 	// A newer version, from sebastian.lzhgus.com: checked a day apart, and
 	// from the menu. Builds that cannot update, as in development, never check.
 	mygo.Use(updater.Plugin)
