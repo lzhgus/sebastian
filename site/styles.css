@@ -191,7 +191,7 @@ kbd { display: inline-block; min-width: 26px; padding: 2px 7px; margin-right: 6p
 
 /* After Download: the file starts, then these three steps. */
 .thanks { padding: 36px 0 80px; }
-.thanks-hero { text-align: center; max-width: 40em; margin: 0 auto 40px; }
+.thanks-hero { text-align: center; max-width: 40em; margin: 0 auto 28px; }
 .thanks-pill {
   display: inline-flex; align-items: center; gap: 8px; margin: 0 0 18px;
   padding: 6px 12px; border-radius: 999px; background: var(--terra-wash);
@@ -234,12 +234,14 @@ kbd { display: inline-block; min-width: 26px; padding: 2px 7px; margin-right: 6p
 .thanks-steps h2 { font-size: 22px; margin: 0 0 8px; display: flex; align-items: baseline; gap: 8px; }
 .thanks-steps h2 span { color: var(--terra-deep); font-variant-numeric: tabular-nums; }
 .thanks-steps p { color: var(--ink-2); font-size: 15px; }
-.thanks-again { text-align: center; margin: 28px 0 0; color: var(--ink-3); font-size: 15px; }
+.thanks-again { text-align: center; margin: 16px 0 0; color: var(--ink-3); font-size: 15px; }
+/* The tight spacing above keeps this card on screen in a 1440x789 MacBook window. */
 .star-ask {
   display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px;
-  margin: 40px auto 0; max-width: 720px; padding: 22px 24px;
+  margin: 16px 0 0; padding: 16px 24px;
   background: var(--card); border-radius: var(--r-lg); box-shadow: var(--shadow);
 }
+.asks { display: flex; flex-wrap: wrap; gap: 12px; }
 .star-ask p { color: var(--ink-2); font-size: 15px; margin-top: 4px; }
 .star-ask strong { display: block; font: 20px var(--serif); color: var(--ink); font-weight: 400; }
 
