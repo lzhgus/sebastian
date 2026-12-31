@@ -81,6 +81,12 @@ p { margin: 0; text-wrap: pretty; }
 .btn-main { background: var(--terra); color: var(--on-terra); box-shadow: 0 1px 0 oklch(100% 0 0 / 0.25) inset, 0 8px 20px -8px var(--terra); }
 @media (hover: hover) { .btn-main:hover { background: var(--terra-deep); } }
 .btn-quiet { color: var(--ink); background: var(--terra-wash); }
+.btn-star {
+  color: var(--ink); background: transparent; padding: 0 18px;
+  box-shadow: inset 0 0 0 1.5px var(--rule);
+}
+@media (hover: hover) { .btn-star:hover { background: var(--terra-wash); } }
+.btn-star .star { color: var(--terra-deep); }
 .btn svg { flex: none; }
 /* Mac or Windows: site.js marks Windows visitors with html.win. */
 html:not(.win) .win-only, html.win .mac-only { display: none !important; }
@@ -170,6 +176,9 @@ kbd { display: inline-block; min-width: 26px; padding: 2px 7px; margin-right: 6p
 .install .lede { color: var(--on-terra); opacity: 0.85; margin-top: 18px; }
 .install .btn-main { background: var(--on-terra); color: var(--terra-deep); box-shadow: 0 10px 24px -10px rgba(0, 0, 0, 0.4); }
 @media (hover: hover) { .install .btn-main:hover { background: var(--card); } }
+.install .btn-star { color: var(--on-terra); box-shadow: inset 0 0 0 1.5px oklch(100% 0 0 / 0.45); }
+.install .btn-star .star { color: var(--on-terra); }
+@media (hover: hover) { .install .btn-star:hover { background: oklch(100% 0 0 / 0.12); } }
 .install .dl-meta { color: var(--on-terra); opacity: 0.75; }
 .install .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; margin-top: 64px; padding-top: 32px; border-top: 1px solid oklch(100% 0 0 / 0.25); }
 .install .steps h3 { font-size: 20px; margin-bottom: 10px; }
@@ -179,6 +188,60 @@ kbd { display: inline-block; min-width: 26px; padding: 2px 7px; margin-right: 6p
 .install .copy { background: oklch(100% 0 0 / 0.18); color: var(--on-terra); }
 .install a { color: var(--on-terra); }
 .install .row { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; margin-top: 36px; }
+
+/* After Download: the file starts, then these three steps. */
+.thanks { padding: 36px 0 80px; }
+.thanks-hero { text-align: center; max-width: 40em; margin: 0 auto 40px; }
+.thanks-pill {
+  display: inline-flex; align-items: center; gap: 8px; margin: 0 0 18px;
+  padding: 6px 12px; border-radius: 999px; background: var(--terra-wash);
+  color: var(--terra-deep); font-size: 14px; font-weight: 600;
+}
+.thanks-pill i { width: 8px; height: 8px; border-radius: 50%; background: var(--terra); }
+.thanks h1 { font-size: clamp(36px, 6vw, 60px); }
+.thanks .lede { margin: 16px auto 0; }
+.thanks-steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.thanks-steps article {
+  background: var(--card); border-radius: var(--r-lg); box-shadow: var(--shadow);
+  padding: 16px 16px 22px; text-align: left;
+}
+.mini-win {
+  background: var(--paper-2); border-radius: var(--r-md); min-height: 148px;
+  padding: 10px 12px 16px; margin-bottom: 16px;
+}
+.mini-win .lights { display: flex; gap: 6px; margin-bottom: 14px; }
+.mini-win .lights i { width: 9px; height: 9px; border-radius: 50%; }
+.mini-win .lights i:nth-child(1) { background: #ff5f57; }
+.mini-win .lights i:nth-child(2) { background: #febc2e; }
+.mini-win .lights i:nth-child(3) { background: #28c840; }
+.mini-win .scene { display: flex; align-items: center; justify-content: center; gap: 14px; min-height: 96px; }
+.mini-win .glyph { display: grid; justify-items: center; gap: 6px; font-size: 12px; color: var(--ink-2); }
+.mini-win .glyph img { width: 52px; height: 52px; border-radius: 12px; box-shadow: var(--shadow); }
+.dmg-icon {
+  width: 52px; height: 52px; border-radius: 12px; background: var(--card);
+  box-shadow: inset 0 0 0 1.5px var(--rule), var(--shadow);
+  display: grid; place-items: center; color: var(--ink-3);
+}
+.apps-folder {
+  width: 58px; height: 46px; border-radius: 6px 6px 8px 8px; background: #7eb6ea;
+  position: relative; box-shadow: var(--shadow);
+}
+.apps-folder::before {
+  content: ""; position: absolute; left: 0; top: -8px; width: 24px; height: 12px;
+  border-radius: 4px 4px 0 0; background: #5a9ad6;
+}
+.drag-arrow { color: var(--terra); font: 22px var(--serif); }
+.thanks-steps h2 { font-size: 22px; margin: 0 0 8px; display: flex; align-items: baseline; gap: 8px; }
+.thanks-steps h2 span { color: var(--terra-deep); font-variant-numeric: tabular-nums; }
+.thanks-steps p { color: var(--ink-2); font-size: 15px; }
+.thanks-again { text-align: center; margin: 28px 0 0; color: var(--ink-3); font-size: 15px; }
+.star-ask {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px;
+  margin: 40px auto 0; max-width: 720px; padding: 22px 24px;
+  background: var(--card); border-radius: var(--r-lg); box-shadow: var(--shadow);
+}
+.star-ask p { color: var(--ink-2); font-size: 15px; margin-top: 4px; }
+.star-ask strong { display: block; font: 20px var(--serif); color: var(--ink); font-weight: 400; }
 
 footer { padding: 36px 0 48px; font-size: 14px; color: var(--ink-3); }
 footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; }
@@ -201,6 +264,7 @@ footer .grow { margin-right: auto; }
   .trio { grid-template-columns: 1fr; gap: 40px; }
   .trio figure:nth-child(2) { transform: none; }
   .install .steps { grid-template-columns: 1fr; }
+  .thanks-steps { grid-template-columns: 1fr; }
   section { padding-top: 88px; }
 }
 @media (max-width: 560px) {
