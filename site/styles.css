@@ -241,7 +241,7 @@ kbd { display: inline-block; min-width: 26px; padding: 2px 7px; margin-right: 6p
   margin: 16px 0 0; padding: 16px 24px;
   background: var(--card); border-radius: var(--r-lg); box-shadow: var(--shadow);
 }
-.asks { display: flex; flex-wrap: wrap; gap: 12px; }
+.star-btns { display: flex; flex-wrap: wrap; gap: 12px; }
 .star-ask p { color: var(--ink-2); font-size: 15px; margin-top: 4px; }
 .star-ask strong { display: block; font: 20px var(--serif); color: var(--ink); font-weight: 400; }
 
