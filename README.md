@@ -160,8 +160,8 @@ the Windows installers (NSIS: `brew install makensis`), and uploads them and
 the updates to the R2 bucket behind
 [sebastian.lzhgus.com](https://sebastian.lzhgus.com) (`site/`, `functions/`,
 `wrangler.toml`), the manifest last. Installed apps find it within a day, or
-at once from Sebastian › Check for Updates…. Deploy the site with
-`npx wrangler pages deploy`.
+at once from Sebastian › Check for Updates…. The site deploys
+when `site/` or `functions/` changes on `main`.
 
 Google Drive's sign-in needs the app's OAuth clients at Google, with the
 `drive.file` scope: a desktop app's for computers, which come back to

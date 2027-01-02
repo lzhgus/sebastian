@@ -1,0 +1,39 @@
+name: Deploy site
+
+# Publishes site/ and functions/ to the Cloudflare Pages project in wrangler.toml.
+# Needs two repository secrets: CLOUDFLARE_ACCOUNT_ID, and CLOUDFLARE_API_TOKEN
+# with the "Account > Cloudflare Pages > Edit" permission.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'site/**'
+      - 'functions/**'
+      - wrangler.toml
+      - .github/workflows/deploy-site.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# One deploy at a time, and never stop one halfway.
+concurrency:
+  group: deploy-site
+
+jobs:
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
+        with:
+          node-version: 24
+      - run: npx --yes wrangler@4 pages deploy --branch=main
+        env:
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}

@@ -10,4 +10,5 @@ the repository's root names `site/` as the output and binds the R2 bucket of dow
 - `media/` has screenshots of the app, at 1600 px wide in WebP.
 
 Preview with the function: `npx wrangler pages dev` at the root, on http://localhost:8788.
-Deploy: `npx wrangler pages deploy` at the root.
+Deploy: merge to `main` and `.github/workflows/deploy-site.yml` publishes it. By hand:
+`npx wrangler pages deploy` at the root.
